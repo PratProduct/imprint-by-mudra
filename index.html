@@ -281,6 +281,8 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .sub{color:var(--muted);font-size:17px;margin:10px 0 0;max-width:62ch}
 .sub.small{font-size:14.5px;margin-top:18px}
 .mini3{font-size:18px;margin:30px 0 4px}
+#a2n{text-align:center;white-space:pre-line;margin:22px auto 0;max-width:64ch;font-size:18px;line-height:1.7;color:var(--ink)}
+#taught .more{text-align:center}
 .cap,.hint{color:var(--muted);font-size:14px;margin-top:8px}
 .more{margin-top:18px}
 .more button,.stories .row button{border:1.5px solid var(--night);background:transparent;color:var(--night);border-radius:99px;padding:8px 16px;font:600 14.5px var(--body);cursor:pointer;transition:background .2s,color .2s}
@@ -1162,7 +1164,8 @@ function drawActs(){
   const past=ms.filter(x=>x<nowM),cnt=x=>S.sessions.filter(s=>s.date.startsWith(x)).length,quiet=past.filter(x=>x>first&&!cnt(x)),top=byType(S.sessions)[0],vols=new Set(S.sessions.map(x=>x.by).filter(Boolean)).size;
   $("#a2h").textContent=S.sessions.length+" classes since "+mon(first).replace(" ’"," 20")+", taught by "+vols+" volunteers.";
   $("#a2p").textContent="Classes run on volunteers’ time, whether or not we’re raising money. The lab changes how they feel: from twenty children around one laptop to five to a screen.";
-  $("#a2n").textContent=(top?"Most classes were "+top[0]+" ("+top[1]+"). ":"")+"A typical class had "+Math.round(seats(S.sessions)/Math.max(1,S.sessions.length))+" students."+(quiet.length?" Nothing ran in "+quiet.map(mon).join(" or ")+".":"")+" Three different counts: "+S.sessions.length+" classes, "+seats(S.sessions).toLocaleString("en-IN")+" seats (a student in a class), and unique children, which we don’t count yet.";
+  const tot=S.sessions.length,sts=seats(S.sessions);
+  $("#a2n").textContent=(top?"Mostly "+top[0]+": "+top[1]+" of "+tot+" classes.\n":"")+"A typical class has "+Math.round(sts/Math.max(1,tot))+" students."+(quiet.length?"\nNo classes in "+quiet.map(mon).join(" or ")+".":"")+"\n"+tot+" classes filled "+sts.toLocaleString("en-IN")+" seats. Unique children: not counted yet.";
   $("#ct").textContent="Classes held each month, "+mon(first)+" to "+mon(past[past.length-1]||first)+" (December not yet complete)";
   drawImpact();drawTargets();
 }

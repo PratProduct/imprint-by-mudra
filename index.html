@@ -262,7 +262,6 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .thread{grid-column:1/-1;list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .thread li{position:relative;padding-right:18px}
 .thread li::before{content:"";position:absolute;top:10px;left:30px;right:4px;height:0;border-top:3px solid var(--sun);transform-origin:left;animation:growx .8s calc(.3s + var(--i)*.55s) cubic-bezier(.2,.8,.2,1) both}
-.thread li:nth-child(3)::before{border-top-style:dashed}
 .thread li:last-child::before{display:none}
 .thread button{all:unset;cursor:pointer;display:block;position:relative}
 .thread .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--sun);margin-bottom:8px;animation:pop .45s calc(var(--i)*.55s) both}
@@ -347,10 +346,39 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .how{margin-top:10px;text-align:left}
 .how summary{cursor:pointer;font-size:13px;color:var(--night);width:max-content;text-decoration:underline;text-decoration-color:#9aa0d8;text-underline-offset:3px}
 .how p{font-size:13px;color:var(--muted);margin-top:6px;max-width:60ch}
+.hl4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-top:3px solid var(--night)}
+.hl{padding:14px 18px;border-left:1.5px solid #c3c7ee;text-align:left}
+.hl:first-child{border-left:0;padding-left:0}
+.hl .v{display:block;font:700 clamp(30px,3.4vw,44px)/1.05 var(--display);color:var(--night);font-variant-numeric:tabular-nums;margin-top:4px}
+.hs{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.dl{display:block;color:var(--good);font-weight:600;font-size:13.5px;margin-top:6px}
+.duo2{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}
+.pn{background:var(--card);border-radius:20px;padding:18px 20px;min-width:0}
+.pn h3{font-size:17px}
+.trend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:180px;align-items:end;margin-top:26px}
+.tg2{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;font-size:13px;color:var(--muted)}
+.tg2 b{font:700 14px var(--display);color:var(--ink)}
+.pair{display:flex;align-items:flex-end;gap:6px;flex:1;width:100%;justify-content:center}
+.pair i{display:block;width:36%;max-width:54px;border-radius:6px 6px 0 0;position:relative;transform-origin:bottom}
+.pair i.b{background:#aab0e0}.pair i.f{background:var(--night)}
+.pair i em{position:absolute;top:-19px;left:-6px;right:-6px;text-align:center;font-size:12.5px;font-style:normal;font-weight:700;color:var(--ink)}
+.act:not(.seen) .pair i{visibility:hidden}
+.act.seen .pair i{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.lg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:8px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}.lg i+*{margin-right:10px}
+.lg i.b{background:#aab0e0}.lg i.f{background:var(--night)}
+.sr{margin-top:14px}
+.learn{margin-top:14px;padding:12px 16px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
+.ask{margin-top:28px;background:var(--night);color:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ask p{font-size:17px;color:var(--nightmuted);max-width:60ch}.ask b{font:700 22px var(--display);color:#fff;display:block}
+.ask button{border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:11px 20px;font:700 15px var(--body);cursor:pointer}
+.ask button:hover,.ask button:focus-visible{background:#fff}
+.prov{margin-top:14px;font-size:13px;color:var(--muted);max-width:90ch}
+.pips i.on{background:var(--good);border:2px solid var(--good)}
 .ct{font-size:16px;color:var(--ink);margin-bottom:10px}
 .kp.s2{grid-column:span 2}.kp.s4{grid-column:span 4}
 .kp:nth-child(1),.kp:nth-child(4){border-left:0;padding-left:0}
-.kl{display:block;font-size:14.5px;color:var(--muted);font-weight:600}
+.kl{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:14.5px;color:var(--muted);font-weight:600}
 .kv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
 .kv b{font:700 clamp(30px,3.4vw,42px)/1.05 var(--display);color:var(--night);font-variant-numeric:tabular-nums}
 .kv em{font-style:normal;color:var(--muted);font-size:13.5px}
@@ -383,7 +411,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-@media(max-width:900px){.where2 .mapwrap,.duo{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kp.s2,.kp.s4{grid-column:auto}.kp,.kp:nth-child(4){border-left:0;padding-left:0}.mm{grid-template-columns:1fr}}
+@media(max-width:900px){.where2 .mapwrap,.duo,.duo2{grid-template-columns:1fr}.hl4{grid-template-columns:1fr 1fr}.hl:nth-child(3){border-left:0;padding-left:0}.kpis{grid-template-columns:1fr}.kp.s2,.kp.s4{grid-column:auto}.kp,.kp:nth-child(4){border-left:0;padding-left:0}.mm{grid-template-columns:1fr}}
 @media(max-width:700px){.built{grid-template-columns:1fr}.bn+.bn{padding-left:0;border-left:0;border-top:1.5px solid #c3c7ee}}
 @media(max-width:700px){
   .thread{grid-template-columns:1fr}
@@ -467,9 +495,19 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
     <section class="act" id="changed">
       <div class="rail"><span class="n">3</span></div>
       <div class="body">
-        <h2>Targets, and what we’ve reached.</h2>
+        <h2>What changed, and how we know.</h2>
         <p class="sub" id="a3p"></p>
+        <div class="hl4" id="hl4"></div>
+        <div class="duo2">
+          <div class="pn" id="trend"></div>
+          <div class="pn" id="byschool"></div>
+        </div>
+        <p class="learn" id="learn"></p>
+        <h3 class="mini3">Against our targets</h3>
+        <p class="sub small" id="a3t"></p>
         <div id="targets"></div>
+        <div class="ask" id="ask"></div>
+        <p class="prov" id="prov"></p>
         <details class="where2"><summary>Where this could go next</summary>
           <div class="mapwrap">
             <svg id="map" viewBox="0 0 640 560" role="img" aria-label="Dot map of Andhra Pradesh with programme locations"></svg>
@@ -504,6 +542,10 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 const TARGET=72000,PC=18000,TODAY=new Date(2026,11,16);
 /* sample numbers for what Mudra has built so far. Replace with real counts. */
 const BUILT={science:3,schools:3};
+/* SAMPLE impact data. Replace with real before/after speaking-check results.
+   terms: [label, start-of-term avg /20, end-of-term avg /20, tested, enrolled, % improved by 2+ points]
+   schools: [name, % improved, students tested] */
+const MOCK={terms:[["Term 1 ’25",6.1,9.4,38,52,58],["Term 2 ’26",6.4,10.2,41,50,64],["Term 3 ’26",6.8,11.5,44,50,67]],schools:[["High school A",72,47],["Girls’ high school B",58,36],["High school C",70,40]],cost:120000,goal:60};
 const TYPES={"Spoken English":"#d7263d","Career counselling":"#2e3192","First aid":"#ffc20e","Good touch, bad touch":"#1c7a52"};
 const colorOf=t=>TYPES[t]||"#8b86a8";
 function seedSessions(){
@@ -1029,9 +1071,9 @@ function drawTeam(){
 }
 const go=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 function drawThread(){
-  const items=[[BUILT.schools+" schools","where we’ve built a science lab","built"],[S.sessions.length+" classes","taught by "+new Set(S.sessions.map(x=>x.by).filter(Boolean)).size+" volunteers","taught"],[seats(S.sessions).toLocaleString("en-IN")+" seats","filled by students","changed"],["What changed?","see the targets","changed"]];
+  const items=[[BUILT.schools+" schools","where we’ve built a science lab","built"],[S.sessions.length+" classes","taught by "+new Set(S.sessions.map(x=>x.by).filter(Boolean)).size+" volunteers","taught"],[seats(S.sessions).toLocaleString("en-IN")+" seats","filled by students","changed"],[Math.round(MOCK.schools.reduce((a,x)=>a+x[1]*x[2],0)/MOCK.schools.reduce((a,x)=>a+x[2],0))+"% improved","on a speaking check (sample)","changed"]];
   $("#thread").replaceChildren(...items.map(([n,l,id],i)=>{
-    const b=el("button",{className:i===3?"unk":""},el("span",{className:"dot"}),el("b",{textContent:n}),el("span",{textContent:l}));b.onclick=()=>go(id);
+    const b=el("button",{},el("span",{className:"dot"}),el("b",{textContent:n}),el("span",{textContent:l}));b.onclick=()=>go(id);
     return el("li",{style:"--i:"+i},b)}));
 }
 function giftsInComputer(k){
@@ -1074,7 +1116,41 @@ function drawActs(){
   $("#a2p").textContent="Classes run on volunteers’ time, whether or not we’re raising money. The lab changes how they feel: from twenty children around one laptop to five to a screen.";
   $("#a2n").textContent=(top?"Most classes were "+top[0]+" ("+top[1]+"). ":"")+"A typical class had "+Math.round(seats(S.sessions)/Math.max(1,S.sessions.length))+" students."+(quiet.length?" Nothing ran in "+quiet.map(mon).join(" or ")+".":"")+" Three different counts: "+S.sessions.length+" classes, "+seats(S.sessions).toLocaleString("en-IN")+" seats (a student in a class), and unique children, which we don’t count yet.";
   $("#ct").textContent="Classes held each month, "+mon(first)+" to "+mon(past[past.length-1]||first)+" (December not yet complete)";
-  drawTargets();
+  drawImpact();drawTargets();
+}
+function drawImpact(){
+  const tag=k=>el("span",{className:"dq"+(sb?" ok":""),textContent:(sb?"":"Sample · ")+k});
+  const note=(t,src)=>el("details",{className:"how"},el("summary",{textContent:"How it’s counted"}),el("p",{textContent:t+" Source: "+src+"."}));
+  const M=MOCK,tested=M.schools.reduce((a,x)=>a+x[2],0),improved=Math.round(M.schools.reduce((a,x)=>a+x[1]*x[2]/100,0)),pct=Math.round(improved/tested*100);
+  const T=M.terms,last=T[T.length-1],prev=T[T.length-2],resp=Math.round(last[3]/last[4]*100);
+  const inR=(a,b)=>seats(S.sessions.filter(x=>x.date>=a&&x.date<b)),s6=inR("2026-06-01","2026-12-01"),p6=inR("2025-12-01","2026-06-01"),chg=p6?Math.round((s6-p6)/p6*100):0;
+  const costPer=improved?Math.round(M.cost/improved):0;
+  const hl=(label,kind,big,sub,delta,n1,n2,fn)=>{
+    const body=el("button",{className:"kb"},el("span",{className:"kl"},label,tag(kind)),el("b",{className:"v",textContent:big}),el("span",{className:"hs",textContent:sub}),delta?el("span",{className:"dl",textContent:delta}):null);
+    if(fn)body.onclick=fn;else body.style.cursor="default";
+    return el("div",{className:"hl"},body,note(n1,n2))};
+  $("#hl4").replaceChildren(
+    hl("Students reached","counted",seats(S.sessions).toLocaleString("en-IN"),"seats filled in class",(chg>=0?"▲ ":"▼ ")+Math.abs(chg)+"% vs the previous 6 months","A seat is one student in one class. The same child can fill many seats. Compared: Jun–Nov 2026 against Dec 2025–May 2026.","class logs",drillSeats),
+    hl("Reliable improvement","measured",pct+"%","of "+tested+" students gained 2+ points","▲ "+(pct-prev[5])+" points vs "+prev[0],"Students who scored at least 2 points higher (out of 20) on the same 5-question speaking check at the end of the term than at the start, divided by students who sat both checks. Only students tested twice are counted.","speaking checks (sample)"),
+    hl("Cost per student improved","modelled",inr(costPer),"programme cost ÷ "+improved+" students","Volunteer time is not costed","Annual programme cost ("+inr(M.cost)+", sample) divided by students with a reliable improvement. It is calculated from two other figures, so it is modelled, not measured.","finance ledger and speaking checks (sample)"),
+    hl("Students tested twice","counted",resp+"%",last[3]+" of "+last[4]+" enrolled, "+last[0],"","Students who sat both the start and end check, divided by students enrolled that term. A low rate means the result may not represent everyone.","attendance and check records (sample)"));
+  // trend: start vs end of term
+  const bar=(v,c)=>el("i",{className:c,style:"height:"+v/15*100+"%"},el("em",{textContent:v.toFixed(1)}));
+  $("#trend").replaceChildren(el("h3",{textContent:"Speaking check, start vs end of term"}),el("p",{className:"cap",textContent:"Average score out of 20 (chart axis shows 0 to 15), students tested twice."}),
+    el("div",{className:"trend"},...T.map(t=>el("div",{className:"tg2"},el("div",{className:"pair"},bar(t[1],"b"),bar(t[2],"f")),el("b",{textContent:t[0]}),el("span",{textContent:t[3]+" of "+t[4]+" tested"})))),
+    el("p",{className:"lg"},el("i",{className:"b"}),"Start of term",el("i",{className:"f"}),"End of term"));
+  const sc=r=>Math.max(1.2,r*1.04);
+  $("#byschool").replaceChildren(el("h3",{textContent:"Who improved, by school"}),el("p",{className:"cap",textContent:"Share of students who gained 2+ points. The line is our "+M.goal+"% goal."}),
+    ...[...M.schools].sort((a,b)=>b[1]-a[1]).map(([nm,v,n])=>{const r=v/M.goal,c=r>=1?"var(--good)":r>=.9?"#a66b00":"var(--accent)";
+      return el("div",{className:"sr"},el("span",{className:"tgh"},el("b",{textContent:nm}),el("span",{textContent:v+"%  (n="+n+")",style:"color:"+c})),
+        el("span",{className:"trk"},el("i",{style:"width:"+Math.min(100,r/sc(r)*100)+"%;background:"+c}),el("u",{style:"left:"+100/sc(r)+"%"})))}));
+  const lo=[...M.schools].sort((a,b)=>a[1]-b[1])[0];
+  $("#learn").textContent="What didn’t go to plan: "+lo[0]+" improved least ("+lo[1]+"%, below our "+M.goal+"% goal). We’ll check attendance there before drawing conclusions. (Sample data.)";
+  const left=Math.max(0,TARGET-raised());
+  $("#ask").replaceChildren(el("p",{},el("b",{textContent:left?inr(left)+" more finishes the lab.":"The lab is fully funded."}),el("span",{textContent:left?" Four computers means five students to a screen instead of twenty around one laptop.":" Next: the first class taught in it."})),
+    (()=>{const b=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});b.onclick=()=>{go("drive");if(left&&!$("#giftbox").classList.contains("open"))$("#trygift").click()};return b})());
+  $("#a3p").textContent=pct+"% of "+tested+" students tested improved on a 20-point speaking check. Counted, measured and modelled figures are labelled.";
+  $("#prov").textContent="Counted: records we logged, such as classes, seats and gifts. Measured: results from before-and-after checks. Modelled: calculated from other figures. "+(sb?"":"All figures on this page are sample data. ")+"Sources: WhatsApp class logs reviewed by the team, speaking checks, the team’s lab checklist.";
 }
 function drawTargets(){
   const tg=S.targets={...TARGET_DEFAULTS,...(S.targets||{})};
@@ -1092,10 +1168,10 @@ function drawTargets(){
       el("span",{className:"kv"},el("b",{textContent:big}),el("em",{textContent:small})),bullet(got,goal),el("span",{className:"ks",style:"color:"+c,textContent:w}),extra||null);
     b.onclick=fn;return el("div",{className:"kp s"+span},b,how(info[0],info[1]))};
   const mm=el("span",{className:"mm"},...subj.map(t=>{const p=tg[t]?n(t)/tg[t]:0;return el("span",{},el("em",{textContent:t}),el("span",{className:"trk sm"},el("i",{style:"width:"+Math.min(100,p/Math.max(1.2,p*1.04)*100)+"%;background:"+stt(p)[1]}),el("u",{style:"left:"+100/Math.max(1.2,p*1.04)+"%"})),el("em",{textContent:n(t)+"/"+tg[t]}))}));
-  const out=el("div",{className:"kp s2 unk"},el("span",{className:"kl"},"Outcomes measured",dq("not yet")),el("span",{className:"kv"},el("b",{textContent:"0 of 3"}),el("em",{textContent:"We count activity. We can’t yet claim change."})),
-    el("span",{className:"pips"},...["Spoken English","Career choices","Children reached"].map(t=>el("span",{},el("i"),t))),
+  const out=el("div",{className:"kp s2 unk"},el("span",{className:"kl"},"Outcomes measured",dq("2026")),el("span",{className:"kv"},el("b",{textContent:"1 of 3"}),el("em",{textContent:"Spoken English is measured. The others aren’t yet."})),
+    el("span",{className:"pips"},...[["Spoken English",1],["Career choices",0],["Children reached",0]].map(([t,on])=>el("span",{},el("i",{className:on?"on":""}),t))),
     el("span",{className:"ks",textContent:"First check: a short speaking test before and after a term."}),
-    how("An outcome is a measured change in students, such as speaking scores before and after a term. None is measured yet, so none is claimed.","none yet"));
+    how("An outcome is a measured change in students. Spoken English has a before-and-after speaking check. Career choices and unique children have no measurement yet, so nothing is claimed for them.","speaking checks (sample)"));
   const tiles=[
     kp(2,"Computer lab funding","all time",Math.round(raised()/TARGET*100)+"%",inr(raised())+" of "+inr(TARGET),raised(),TARGET,drillMoney,["Money received in gifts, divided by the ₹72,000 target for four computers (₹18,000 each). Cumulative since the drive began. Gifts are read from the WhatsApp group and confirmed by the team; they are not yet matched to bank statements.","WhatsApp group, reviewed by the team"]),
     kp(2,"Computers working","right now",(S.stage>=3?4:0)+" of "+tg.computers,"Lab set up and running",S.stage>=3?4:0,tg.computers,()=>go("drive"),["Computers working in a set-up lab, divided by the target of "+tg.computers+". Counted only after the team ticks “Lab set up”.","Team checklist"]),
@@ -1103,7 +1179,7 @@ function drawTargets(){
     kp(4,"Classes held","2026",gotC+" of "+goalC,"Across four subjects",gotC,goalC,()=>drillClasses(yr,"Classes in 2026"),["Classes logged in 2026, divided by the yearly targets for the four subjects. A class counts only with a date, a subject and a head count. Targets are set by the team.","WhatsApp group, reviewed by the team"],mm),
     out];
   const hit=ind.filter(p=>p>=.9).length;
-  $("#a3p").textContent=hit+" of "+ind.length+" targets on track or better. The line on each bar is the target.";
+  $("#a3t").textContent=hit+" of "+ind.length+" targets on track or better. The line on each bar is the target.";
   $("#targets").replaceChildren(el("div",{className:"kpis"},...tiles));
 }
 $("#seegifts").onclick=drillMoney;

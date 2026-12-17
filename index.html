@@ -211,7 +211,53 @@ dialog::backdrop{background:rgb(15 13 45 / .66)}
 .mini div{background:var(--card);border:1.5px solid var(--line);border-radius:9px;padding:9px}
 .mini div.hot{border-color:var(--accent);box-shadow:0 0 0 3px #f9cdd2;font-weight:600}
 /* team */
-#team{min-height:80vh;padding:34px 0 70px}
+#team{min-height:80vh;background:var(--paper2)}
+.tshell{display:grid;grid-template-columns:276px 1fr;max-width:1360px;margin:0 auto}
+.tside{position:sticky;top:73px;align-self:start;height:calc(100vh - 73px);overflow:auto;background:#fff;border-right:1.5px solid var(--line);padding:18px 14px 30px}
+.tside h4{font:700 14px var(--display);color:var(--night);margin:18px 10px 6px}
+.tside h4:first-child{margin-top:4px}
+.tside button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;border-radius:10px;cursor:pointer;font:600 15px var(--body);color:var(--ink)}
+.tside button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:1px}
+.tside button:hover,.tside button:focus-visible{background:var(--paper2)}
+.tside button.on{background:var(--night);color:#fff}.tside button.on small{color:var(--nightmuted)}
+.tmain{padding:26px 34px 70px;min-width:0}
+.thead h2{font-size:clamp(26px,3vw,36px)}.thead p{color:var(--muted);margin-top:4px;max-width:70ch}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+.kc{all:unset;box-sizing:border-box;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+button.kc{cursor:pointer;transition:transform .2s,border-color .2s}
+button.kc:hover,button.kc:focus-visible{transform:translateY(-3px);border-color:var(--night)}
+.kl2{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.kc b{display:block;font:700 clamp(26px,2.6vw,34px)/1.1 var(--display);color:var(--night);margin-top:4px;font-variant-numeric:tabular-nums}
+.ks2{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.kw{display:block;font-weight:600;font-size:13.5px;margin-top:6px}
+.kc .trk{margin:10px 0 2px}
+.tsec{margin-top:28px;min-width:0}
+.tsec>h3{font-size:21px}
+.tsec .stack{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cc{display:flex;gap:5px;align-items:flex-end;height:200px;margin-top:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 12px 10px}
+.ccb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.ccb i{display:block;width:100%;max-width:44px;border-radius:5px 5px 0 0}
+.ccb em{font-style:normal;font-size:11px;font-weight:700;margin-bottom:2px}
+.ccb span{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.srs{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:8px}
+.sr2{all:unset;box-sizing:border-box;display:block;padding:10px 0;cursor:pointer}
+.sr2:hover b{text-decoration:underline;text-underline-offset:4px}
+.raw{margin-top:30px}
+.raw>summary{cursor:pointer;font:700 21px var(--display)}
+.rawbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.rawbar button,.lnk{border:1.5px solid var(--night);background:transparent;color:var(--night);border-radius:99px;padding:6px 14px;font:600 14px var(--body);cursor:pointer}
+.rawbar button:hover,.lnk:hover{background:var(--night);color:#fff}
+.cnt{color:var(--muted);font-size:14px;margin-right:auto}
+.st{font-weight:600}
+.banner{margin-top:16px;padding:10px 14px;border:2px dashed #9aa0d8;border-radius:12px;color:#5b60a8;font-size:14.5px}
+@media(max-width:1000px){
+  .tshell{grid-template-columns:1fr}
+  .tside{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1.5px solid var(--line)}
+  .tside h4,.tside button small{display:none}
+  .tside button{width:auto;white-space:nowrap;flex:0 0 auto;border:1.5px solid var(--line)}
+  .tmain{padding:18px 16px 50px}.two,.srs{grid-template-columns:1fr}
+}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
 .stack{display:grid;gap:12px}
 .task{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--sun);border-radius:16px;padding:16px;min-width:0}
@@ -573,11 +619,12 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
   <footer>Prototype. Numbers, people and messages are sample data. Locations outside Tirupati are imagined.<br><button id="reset">Start the demo again</button> <button id="teamfoot">Team sign-in</button></footer>
 </div>
 
-<div id="team" hidden><div class="in">
-  <div class="num">You found it · team view</div>
-  <h2 style="font-size:38px">Behind the imprint</h2>
-  <div class="tabs" id="tabs"></div>
-  <div id="pane"></div>
+<div id="team" hidden><div class="tshell">
+  <aside class="tside" id="tside" aria-label="Team navigation"></aside>
+  <section class="tmain">
+    <header class="thead"><h2 id="tt"></h2><p id="ts"></p></header>
+    <div id="pane"></div>
+  </section>
 </div></div>
 
 <dialog id="dlg"><div class="dlg"><header><h3 id="dt"></h3><button id="dx">Close</button></header><div id="db"></div></div></dialog>
@@ -863,8 +910,7 @@ function volPage(n){
 }
 
 /* ---------- team view ---------- */
-let tab="Add from WhatsApp",filter="";
-const TABS=["Add from WhatsApp","This week","Targets","Insights","What people receive","Data sources","Records"];
+let tab="overview",filter="";
 function copyBtn(text){const b=el("button",{textContent:"Copy message"});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch(e){b.textContent="Select the text to copy"}};return b}
 function task(color,title,why,draft,...btns){
   const t=el("div",{className:"task "+color},el("h3",{textContent:title}),el("p",{textContent:why}));
@@ -878,7 +924,7 @@ function paneWeek(){
   if(np.length)list.append(task("red",np.length+(np.length>1?" donors":" donor")+" can’t hear back from you",np.map(d=>d.name).join(", ")+" gave "+inr(np.reduce((a,d)=>a+d.amt,0))+" between them, and you have no number for them.",
     "Hi! Does anyone have a number for "+np.map(d=>d.name).join(", ")+"? They helped with our computer lab and we want to show them what it became 🙏",
     ...np.map(d=>{const b=el("button",{textContent:"I have "+d.name+"’s number"});b.onclick=async()=>{await setPhone(d);refresh()};return b})));
-  if(left){const go=el("button",{className:"primary",textContent:"Add from WhatsApp"});go.onclick=()=>{tab="Add from WhatsApp";drawTeam()};
+  if(left){const go=el("button",{className:"primary",textContent:"Add from WhatsApp"});go.onclick=()=>{tab="whatsapp";drawTeam()};
     list.append(task("","The drive is "+inr(left)+" short","If the money came in and isn’t here yet, add the latest chat. Otherwise, a nudge usually does it.","Hi all! We’re at "+inr(r)+" of "+inr(TARGET)+" for the computer lab. Just "+inr(left)+" to go. Any amount helps, and so does forwarding this 🙏",go));
   }else if(S.stage<STAGES.length){const st=STAGES[S.stage],b=el("button",{className:"primary",textContent:st.btn});
     b.onclick=()=>{S.stamps[S.stage]="2026-12-16";S.stage++;S.updated=true;refresh()};
@@ -890,18 +936,6 @@ function paneWeek(){
     if(w>=4)list.append(task("","No "+t.toLowerCase()+" class in "+w+" weeks","The last one was on "+day(last[t])+".","Hi team! We haven’t done a "+t.toLowerCase()+" session since "+day(last[t])+". Is anyone free to take one in the next two weeks?"))}
   if(!list.children.length)list.append(task("green","Nothing needs you right now","Go have a chai.",null));
   return [list];
-}
-function paneInsights(){
-  const list=el("div",{className:"stack"}),tot=raised(),top=[...S.donors].sort((a,b)=>b.amt-a.amt).slice(0,2),ts=top.reduce((a,d)=>a+d.amt,0);
-  const see=fn=>{const b=el("button",{textContent:"Show me"});b.onclick=fn;return b};
-  list.append(task("red",Math.round(ts/tot*100)+"% of the money came from 2 people",top.map(d=>d.name+" ("+inr(d.amt)+")").join(" and ")+". If either sits out the next drive, will you still hit the target? It may be worth growing the number of ₹500 to ₹2,000 donors first.",null,see(drillMoney)));
-  const by={};S.sessions.forEach(s=>by[s.by]=(by[s.by]||0)+1);
-  const [vn,vc]=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
-  list.append(task("red",vn+" has taught "+Math.round(vc/S.sessions.length*100)+"% of all classes","What happens to the programme if "+vn+" gets a new job or exams? This might be a good time to have a second volunteer sit in.",null,see(()=>drillClasses(S.sessions,"Who is carrying the classes"))));
-  const summer=S.sessions.filter(s=>/-(04|05)-/.test(s.date)).length;
-  if(!summer)list.append(task("","Everything stops in April and May","No classes were logged in either month. If a computer lab is ready by then, could it host a short summer course, or will it sit locked?",null,see(()=>drillClasses(S.sessions.filter(s=>s.date>="2026-03"&&s.date<"2026-07"),"March to June 2026"))));
-  list.append(task("","You know who came. You don’t know what changed","Spoken English is your most taught class, and there is no before-and-after for it. A 2-minute speaking check with 10 students in January and again in April would give you your first outcome number.","Hi Sneha! Could we try something small in January: record 10 students introducing themselves for 30 seconds each, and do it again in April? We’d finally be able to see if the classes are working."));
-  return [el("p",{style:"margin-bottom:16px;color:var(--muted)",textContent:"Patterns in your own data, each with a question to discuss. These are prompts to look closer, and they don’t prove a cause."}),list];
 }
 function paneReceive(){
   const card=(t,d,kind)=>{const b=el("button",{className:"primary",textContent:"Preview the message"});b.onclick=()=>phone(kind);return el("div",{className:"task"},el("h3",{textContent:t}),el("p",{textContent:d}),el("div",{className:"row"},b))};
@@ -1108,7 +1142,7 @@ function review(items,clean,live,upto){
       await load();Object.assign(S,keep);
     }else{S.donors.push(...dn);S.sessions.push(...ss);if(upto)S.lastRead=upto}
     (S.imports=S.imports||[]).unshift({at:new Date().toISOString(),donations:dn.length,classes:ss.length,skipped:items.length-dn.length-ss.length});S.imports=S.imports.slice(0,20);
-    tab="This week";refresh();toast("Saved. The public page has updated.");
+    tab="overview";refresh();toast("Saved. The public page has updated.");
   };
   sync();
   const back=el("button",{textContent:"Discard"});back.onclick=drawDrop;
@@ -1116,9 +1150,145 @@ function review(items,clean,live,upto){
     el("p",{className:"note",textContent:live?"Read just now by Claude.":"This view has no live AI, so you’re seeing a saved reading of the sample chat."}),
     el("details",{},el("summary",{textContent:"See exactly what the AI was given"}),el("pre",{textContent:clean})));
 }
+/* ---------- team workspace: side panel, insight pages, raw data ---------- */
+const NAV=[["Add data",[["whatsapp","Add from WhatsApp","Read gifts and classes from a chat"],["sources","Other sources","What else you could connect"]]],
+  ["Insights",[["overview","Overview","What needs you this week"],["funding","Funding","Gifts, risk and shortfall"],["classes","Classes","Delivery and who teaches"],["students","Students","Outcomes and who improved"],["people","Donors and volunteers","Contact and personal pages"],["targets","Targets","What you are aiming for"],["records","All records","Raw data and export"]]]];
+const HEAD={whatsapp:["Add from WhatsApp","Drop in a chat export. Claude reads it, you check every item, then it is saved."],sources:["Other sources","What you could connect next. The first two work today."],overview:["Overview","What needs you, the numbers that matter, and the data behind them."],funding:["Funding","Where the money came from, how fragile it is, and what to do next."],classes:["Classes","What was taught, who carried it, and where the gaps are."],students:["Students","What changed for students, and how we know. Sample data for now."],people:["Donors and volunteers","Who to thank, who to ask, and what each person receives."],targets:["Targets","Set what you are aiming for. The public page uses these."],records:["All records","Every donor and class, searchable and exportable."]};
+const setTab=id=>{if(ctl)ctl.abort();tab=id;drawTeam();scrollTo({top:0,behavior:"instant"})};
+const T=()=>(S.targets={...TARGET_DEFAULTS,...(S.targets||{})});
+const sOf=p=>p>=1?["Achieved","var(--good)"]:p>=.9?["On track","var(--good)"]:p>=.7?["Close","#a66b00"]:["Behind","var(--accent)"];
+const bul=(got,goal)=>{const p=goal?got/goal:0,sc=Math.max(1.2,p*1.04);return el("span",{className:"trk"},el("i",{style:"width:"+Math.min(100,p/sc*100)+"%;background:"+sOf(p)[1]}),el("u",{style:"left:"+100/sc+"%"}))};
+function kc(label,value,sub,o={}){
+  const [w,c]=o.word?[o.word,o.color]:(o.p!=null?sOf(o.p):[null,null]);
+  const b=el(o.fn?"button":"div",{className:"kc"},el("span",{className:"kl2",textContent:label}),el("b",{textContent:value}),el("span",{className:"ks2",textContent:sub}),o.goal?bul(o.got,o.goal):null,w?el("span",{className:"kw",style:"color:"+c,textContent:w}):null);
+  if(o.fn)b.onclick=o.fn;return b}
+const kgrid=(...c)=>el("div",{className:"kgrid"},...c);
+const sect=(t,d,...n)=>el("section",{className:"tsec"},el("h3",{textContent:t}),d?el("p",{className:"note",textContent:d}):null,...n);
+const stat=p=>{const [w,c]=sOf(p);return el("span",{className:"st",style:"color:"+c,textContent:w})};
+function rawTable(title,heads,rows,file){
+  const q=el("input",{className:"search",type:"search",placeholder:"Search this table","aria-label":"Search "+title}),body=el("tbody"),cnt=el("span",{className:"cnt"}),more=el("button",{className:"lnk"});let all=false;
+  const text=r=>r.map(c=>c instanceof Node?c.textContent:String(c));
+  const draw=()=>{const f=q.value.trim().toLowerCase(),m=rows.filter(r=>!f||text(r).join(" ").toLowerCase().includes(f)),show=all?m:m.slice(0,12);
+    body.replaceChildren(...show.map(r=>el("tr",{},...r.map(c=>el("td",{},c)))));
+    more.hidden=m.length<=12;more.textContent=all?"Show fewer":"Show all "+m.length;cnt.textContent=m.length+" of "+rows.length+" rows"};
+  q.oninput=draw;more.onclick=()=>{all=!all;draw()};
+  const ex=el("button",{textContent:"Export CSV"});ex.onclick=()=>csv(file,heads,rows.map(text));
+  draw();
+  return el("details",{className:"raw",open:true},el("summary",{textContent:title}),el("div",{className:"rawbar"},q,cnt,ex),
+    el("div",{className:"scroll"},el("table",{},el("thead",{},el("tr",{},...heads.map(h=>el("th",{textContent:h})))),body)),more)}
+function colChart(items,fmt=String){const mx=Math.max(1,...items.map(i=>i[1]));
+  return el("div",{className:"cc"},...items.map(([l,v,c])=>el("div",{className:"ccb"},el("em",{textContent:fmt(v)}),el("i",{style:"height:"+v/mx*100+"%;background:"+(c||"var(--night)")}),el("span",{textContent:l}))))}
+const copyLink=(kind,x)=>{const b=el("button",{className:"lnk",textContent:"Copy link"});b.onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(kind,x));b.textContent="Copied"}catch(e){b.textContent="Couldn’t copy"}};return b};
+const volNames=()=>[...new Set(S.sessions.map(x=>x.by).filter(Boolean))];
+const SUBJ=["Spoken English","Career counselling","First aid","Good touch, bad touch"];
+const weeksSince=d=>Math.floor((TODAY-new Date(d+"T00:00"))/6048e5);
+
+/* suggestions grounded in the records, grouped by page */
+function sugg(){
+  const r=raised(),left=Math.max(0,TARGET-r),top=[...S.donors].sort((a,b)=>b.amt-a.amt).slice(0,2),ts=top.reduce((a,d)=>a+d.amt,0),share=r?Math.round(ts/r*100):0;
+  const see=(fn,t)=>{const b=el("button",{textContent:t||"Show me"});b.onclick=fn;return b};
+  const tg=T(),yr=S.sessions.filter(x=>x.date.startsWith("2026")),n=t=>yr.filter(x=>x.type===t).length;
+  const F=[],C=[],St=[],P=[];
+  if(share>=40)F.push(task("red",share+"% of the money came from 2 people",top.map((d,i)=>(i?"a":"A")+" gift of "+inr(d.amt)).join(" and ")+". If either sits out the next drive, will you still hit the target? Growing the number of ₹500 to ₹2,000 gifts first makes the drive less fragile.",null,see(drillMoney,"See gifts by size")));
+  if(left)F.push(task("","The drive is "+inr(left)+" short","If money came in and isn’t here yet, import the latest chat. Otherwise, a nudge usually does it.","Hi all! We’re at "+inr(r)+" of "+inr(TARGET)+" for the computer lab. Just "+inr(left)+" to go. Any amount helps, and so does forwarding this 🙏",see(()=>setTab("whatsapp"),"Add latest chat")));
+  const small=S.donors.filter(d=>d.amt<1000).length;
+  if(small)F.push(task("","Smaller gifts add up",small+(small===1?" gift is":" gifts are")+" under ₹1,000. A thank-you that shows what ₹500 filled tends to bring people back.",null,see(drillMoney,"See gifts by size")));
+  const by={};S.sessions.forEach(x=>by[x.by]=(by[x.by]||0)+1);
+  const bv=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  if(bv&&bv[1]/S.sessions.length>=.35)C.push(task("red",bv[0]+" has taught "+Math.round(bv[1]/S.sessions.length*100)+"% of all classes","If "+bv[0]+" gets a new job or exams, the programme slows. Ask a second volunteer to sit in on the next two sessions.","Hi "+bv[0]+"! Could we pair a second volunteer with you for the next two classes, so the programme doesn’t depend on one person?",see(()=>drillClasses(S.sessions,"Who is carrying the classes"),"See who teaches")));
+  const summer=S.sessions.filter(x=>/-(04|05)-/.test(x.date)).length;
+  if(!summer)C.push(task("","Nothing ran in April and May","If the computer lab is ready by then, could it host a short summer course, or will it sit locked?",null,see(()=>drillClasses(S.sessions.filter(x=>x.date>="2026-03"&&x.date<"2026-07"),"March to June 2026"),"See March to June")));
+  SUBJ.forEach(t=>{const l=S.sessions.filter(x=>x.type===t).map(x=>x.date).sort().pop();if(l){const w=weeksSince(l);if(w>=4)C.push(task("","No "+t.toLowerCase()+" class in "+w+" weeks","The last one was on "+day(l)+".","Hi team! We haven’t done a "+t.toLowerCase()+" session since "+day(l)+". Is anyone free to take one in the next two weeks?"))}
+    if(tg[t]&&n(t)/tg[t]<.7)C.push(task("red",t+" is at "+n(t)+" of "+tg[t]+" classes","That is "+Math.round(n(t)/tg[t]*100)+"% of the 2026 target. Plan the remaining sessions now, with a named volunteer for each.",null,see(()=>drillClasses(yr.filter(x=>x.type===t),t+", 2026"),"See "+t.toLowerCase()+" classes")))});
+  const M=MOCK,lo=[...M.schools].sort((a,b)=>a[1]-b[1])[0],last=M.terms[M.terms.length-1];
+  if(lo[1]<M.goal)St.push(task("red",lo[0]+" improved least ("+lo[1]+"%)","Below the "+M.goal+"% goal, with "+lo[2]+" students tested. Check attendance and class timing there before drawing conclusions. (Sample data.)",null));
+  if(last[3]/last[4]<.9)St.push(task("","Only "+Math.round(last[3]/last[4]*100)+"% of students sat both checks","A low response rate means the result may not represent everyone. Ask volunteers to run the end-of-term check in the last class, not after. (Sample data.)",null));
+  St.push(task("","Career sessions have no outcome measure yet","Ask Class 10 students three months after a career session what, if anything, they did differently.","Hi Harika! Could we message last term’s Class 10 students three months on and ask one question: did the career session change anything you did?"));
+  St.push(task("","You count seats, not children","A photo of the attendance register each class lets us count names, so we can report how many different children we reached.",null));
+  const np=S.donors.filter(d=>!d.phone);
+  if(np.length)P.push(task("red",np.length+(np.length>1?" donors":" donor")+" can’t hear back from you",np.map(d=>d.name).join(", ")+" gave "+inr(np.reduce((a,d)=>a+d.amt,0))+" between them, and you have no number for them.","Hi! Does anyone have a number for "+np.map(d=>d.name).join(", ")+"? They helped with our computer lab and we want to show them what it became 🙏",...np.map(d=>{const b=el("button",{textContent:"I have "+d.name+"’s number"});b.onclick=async()=>{await setPhone(d);refresh()};return b})));
+  if(S.updated&&S.stage>0&&S.donors.length)P.push(task("green","Tell your donors: "+STAGES[S.stage-1].next.toLowerCase(),"Their pages are already updated. Everyone gets their own name and link.",donorMessage(S.donors[0])+"\n"+linkFor("donor",S.donors[0])));
+  P.push(task("","Ask for next month’s volunteers","Volunteers who taught this month are the likeliest to say yes. Ask them while it is fresh.","Hi all! Planning next month’s classes. Who can take a slot? Reply with the subject and a date 🙏"));
+  return {F,C,St,P};
+}
+
+function pgOverview(){
+  const tg=T(),r=raised(),yr=S.sessions.filter(x=>x.date.startsWith("2026")),n=t=>yr.filter(x=>x.type===t).length;
+  const gotC=SUBJ.reduce((a,t)=>a+n(t),0),goalC=SUBJ.reduce((a,t)=>a+tg[t],0),size=yr.length?Math.round(seats(yr)/yr.length):0;
+  const M=MOCK,tested=M.schools.reduce((a,x)=>a+x[2],0),pct=Math.round(M.schools.reduce((a,x)=>a+x[1]*x[2],0)/tested),last=M.terms[M.terms.length-1],resp=Math.round(last[3]/last[4]*100);
+  const reach=S.donors.length?Math.round(S.donors.filter(d=>d.phone).length/S.donors.length*100):0,comp=S.stage>=3?4:0;
+  const R=[["Money raised",inr(r),inr(TARGET),"all time","WhatsApp, team-reviewed",r/TARGET],["Computers working",comp+" of 4",tg.computers+"","now","Team checklist",comp/tg.computers],
+    ["Classes held",gotC+"",goalC+"","2026","Class logs",gotC/goalC],["Students per class",size+"",tg.size+"","2026","Class logs",size/tg.size],
+    ["Seats filled",seats(S.sessions).toLocaleString("en-IN"),"—","all time","Class logs",null],["Students who improved",pct+"%",M.goal+"%","latest term","Speaking checks (sample)",pct/M.goal],
+    ["Students tested twice",resp+"%","90%","latest term","Check records (sample)",resp/90],["Donors we can reach",reach+"%",tg.reach+"%","now","Donor records",reach/tg.reach]];
+  return [kgrid(kc("Computer lab funding",Math.round(r/TARGET*100)+"%",inr(r)+" of "+inr(TARGET),{p:r/TARGET,got:r,goal:TARGET,fn:()=>setTab("funding")}),
+      kc("Classes in 2026",gotC+" of "+goalC,"all four subjects",{p:gotC/goalC,got:gotC,goal:goalC,fn:()=>setTab("classes")}),
+      kc("Students who improved",pct+"%","goal "+M.goal+"% (sample)",{p:pct/M.goal,got:pct,goal:M.goal,fn:()=>setTab("students")}),
+      kc("Donors we can reach",reach+"%","target "+tg.reach+"%",{p:reach/tg.reach,got:reach,goal:tg.reach,fn:()=>setTab("people")})),
+    sect("What needs you this week","Suggestions from your own records. Check the data before you act.",paneWeek()[0]),
+    rawTable("Overall data",["Measure","Now","Target","Period","Source","Status"],R.map(([a,b,c,d,e,p])=>[a,b,c,d,e,p==null?"—":stat(p)]),"overall.csv")];
+}
+function pgFunding(){
+  const r=raised(),left=Math.max(0,TARGET-r),amts=S.donors.map(d=>d.amt).sort((a,b)=>a-b),med=amts.length?amts[Math.floor(amts.length/2)]:0;
+  const top=[...S.donors].sort((a,b)=>b.amt-a.amt).slice(0,2),share=r?Math.round(top.reduce((a,d)=>a+d.amt,0)/r*100):0,np=S.donors.filter(d=>!d.phone).length;
+  const [sw,sc]=share>=50?["High risk","var(--accent)"]:share>=35?["Watch","#a66b00"]:["Healthy","var(--good)"];
+  let cum=0;const run=S.donors.map((d,i)=>[String(i+1),cum+=d.amt,"var(--accent)"]);
+  const b=[["Under ₹1,000",0,1000],["₹1,000 to ₹2,999",1000,3000],["₹3,000 to ₹9,999",3000,10000],["₹10,000 and above",10000,1e12]].map(([l,a,z])=>[l,S.donors.filter(d=>d.amt>=a&&d.amt<z).length]);
+  return [kgrid(kc("Raised",inr(r),Math.round(r/TARGET*100)+"% of "+inr(TARGET),{p:r/TARGET,got:r,goal:TARGET,fn:drillMoney}),
+      kc("Gifts",String(S.donors.length),"typical gift "+inr(med),{}),
+      kc("Top two gifts",share+"%","of all money raised",{word:sw,color:sc}),
+      kc("Still to raise",inr(left),med?"about "+Math.ceil(left/med)+" typical gifts":"",{}),
+      kc("Donors with no number",String(np),np?"can’t be updated":"everyone reachable",{word:np?"Needs you":"All good",color:np?"var(--accent)":"var(--good)"})),
+    sect("What to do next","Suggestions from your own records.",el("div",{className:"stack"},...sugg().F,...(sugg().F.length?[]:[task("green","Nothing urgent on funding","The drive is on track and not over-reliant on one gift.",null)]))),
+    el("div",{className:"two"},sect("How the money built up","Running total after each gift. The drive ends at "+inr(TARGET)+".",colChart(run,inr)),sect("Gifts by size","How many gifts in each range.",bars(b,n=>n+(n===1?" gift":" gifts")))),
+    rawTable("Raw data: every gift",["#","Gave","Paid by","We have a number","Personal page"],S.donors.map((d,i)=>[String(i+1),inr(d.amt),d.paidBy||"",d.phone?"Yes":"No",copyLink("donor",d)]),"gifts.csv")];
+}
+function pgClasses(){
+  const tg=T(),yr=S.sessions.filter(x=>x.date.startsWith("2026")),n=t=>yr.filter(x=>x.type===t).length,gotC=SUBJ.reduce((a,t)=>a+n(t),0),goalC=SUBJ.reduce((a,t)=>a+tg[t],0);
+  const size=yr.length?Math.round(seats(yr)/yr.length):0,vols=volNames(),lastD=S.sessions.map(x=>x.date).sort().pop(),wk=lastD?weeksSince(lastD):0;
+  const keys=[...new Set(S.sessions.map(x=>x.date.slice(0,7)))].sort(),first=keys[0]||"2025-08",ms=[];for(let y=+first.slice(0,4),m=+first.slice(5);y<2026||m<=11;m++){if(m>12){m=1;y++}ms.push(y+"-"+String(m).padStart(2,"0"))}
+  const quiet=ms.filter(x=>x>first&&!S.sessions.some(s=>s.date.startsWith(x)));
+  const by={};S.sessions.forEach(x=>by[x.by]=(by[x.by]||0)+1);
+  const subj=SUBJ.map(t=>{const l=S.sessions.filter(x=>x.type===t).map(x=>x.date).sort().pop(),p=tg[t]?n(t)/tg[t]:0;
+    return el("button",{className:"sr2",onclick:()=>drillClasses(yr.filter(x=>x.type===t),t+", 2026")},el("span",{className:"tgh"},el("b",{textContent:t}),el("span",{textContent:n(t)+" of "+tg[t]+" · "+sOf(p)[0],style:"color:"+sOf(p)[1]})),bul(n(t),tg[t]),el("span",{className:"cap",textContent:l?"Last class "+weeksSince(l)+" weeks ago ("+day(l)+")":"No class yet"}))});
+  return [kgrid(kc("Classes in 2026",gotC+" of "+goalC,"all four subjects",{p:gotC/goalC,got:gotC,goal:goalC,fn:()=>drillClasses(yr,"Classes in 2026")}),
+      kc("Students per class",String(size),"target "+tg.size,{p:size/tg.size,got:size,goal:tg.size,fn:drillSeats}),
+      kc("Active volunteers",String(vols.length),"taught at least one class",{}),
+      kc("Last class",lastD?day(lastD):"—",lastD?wk+" weeks ago":"",{word:wk>=4?"Gap":"Recent",color:wk>=4?"var(--accent)":"var(--good)"}),
+      kc("Months with no classes",String(quiet.length),quiet.length?quiet.map(mon).join(", "):"no gaps",{})),
+    sect("What to do next","Suggestions from your own records.",el("div",{className:"stack"},...(sugg().C.length?sugg().C:[task("green","Nothing urgent on classes","Every subject is covered and no single volunteer is carrying too much.",null)]))),
+    sect("By subject, 2026","The bar is classes so far. The line is the target.",el("div",{className:"srs"},...subj)),
+    el("div",{className:"two"},sect("Classes per month","Each bar is the number of classes that month.",colChart(ms.map(x=>[new Date(x+"-15").toLocaleDateString("en-GB",{month:"short"}),S.sessions.filter(s=>s.date.startsWith(x)).length]))),
+      sect("Who teaches","Classes taught per volunteer, all time.",bars(Object.entries(by).sort((a,b)=>b[1]-a[1])))),
+    rawTable("Raw data: every class",["Date","Subject","Volunteer","Students"],[...S.sessions].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>[x.date,x.type,x.by,String(x.kids)]),"classes.csv")];
+}
+function pgStudents(){
+  const M=MOCK,tested=M.schools.reduce((a,x)=>a+x[2],0),improved=Math.round(M.schools.reduce((a,x)=>a+x[1]*x[2]/100,0)),pct=Math.round(improved/tested*100);
+  const T3=M.terms[M.terms.length-1],prev=M.terms[M.terms.length-2],resp=Math.round(T3[3]/T3[4]*100),gain=(T3[2]-T3[1]).toFixed(1),lo=[...M.schools].sort((a,b)=>a[1]-b[1])[0];
+  const trend=el("div",{className:"trend"},...M.terms.map(t=>el("div",{className:"tg2"},el("div",{className:"pair"},el("i",{className:"b",style:"height:"+t[1]/15*100+"%"},el("em",{textContent:t[1].toFixed(1)})),el("i",{className:"f",style:"height:"+t[2]/15*100+"%"},el("em",{textContent:t[2].toFixed(1)}))),el("b",{textContent:t[0]}),el("span",{textContent:t[3]+" of "+t[4]+" tested"}))));
+  const sch=[...M.schools].sort((a,b)=>b[1]-a[1]).map(([nm,v,k])=>el("div",{className:"sr"},el("span",{className:"tgh"},el("b",{textContent:nm}),el("span",{textContent:v+"%  (n="+k+")",style:"color:"+sOf(v/M.goal)[1]})),bul(v,M.goal)));
+  return [el("p",{className:"banner",textContent:"Sample data. These figures are placeholders until real before-and-after checks are entered."}),
+    kgrid(kc("Reliable improvement",pct+"%","goal "+M.goal+"%",{p:pct/M.goal,got:pct,goal:M.goal}),kc("Students tested twice",resp+"%",T3[3]+" of "+T3[4]+" enrolled",{p:resp/90,got:resp,goal:90}),
+      kc("Average gain",(gain>0?"+":"")+gain+" points","out of 20, "+T3[0],{}),kc("Change vs last term",(pct-prev[5]>=0?"+":"")+(pct-prev[5])+" pts","improvement rate",{}),kc("Outcomes measured","1 of 3","speaking only",{word:"Gap",color:"#a66b00"})),
+    sect("What to do next","Suggestions from your own records.",el("div",{className:"stack"},...sugg().St)),
+    el("div",{className:"two"},sect("Speaking check, start vs end of term","Average score out of 20 (axis 0 to 15), students tested twice.",trend,el("p",{className:"lg"},el("i",{className:"b"}),"Start of term",el("i",{className:"f"}),"End of term")),sect("Who improved, by school","Share who gained 2+ points. The line is the "+M.goal+"% goal.",...sch)),
+    rawTable("Raw data: terms",["Term","Start avg /20","End avg /20","Tested","Enrolled","% improved"],M.terms.map(t=>[t[0],t[1].toFixed(1),t[2].toFixed(1),String(t[3]),String(t[4]),t[5]+"%"]),"terms.csv"),
+    rawTable("Raw data: schools",["School","% improved","Students tested"],M.schools.map(x=>[x[0],x[1]+"%",String(x[2])]),"schools.csv")];
+}
+function pgPeople(){
+  const vols=volNames(),np=S.donors.filter(d=>!d.phone).length,reach=S.donors.length?Math.round((S.donors.length-np)/S.donors.length*100):0,tg=T();
+  const rows=[...S.donors.map(d=>[d.name,"Donor",inr(d.amt),d.phone?"Yes":"No",copyLink("donor",d)]),...vols.map(v=>[v,"Volunteer",S.sessions.filter(x=>x.by===v).length+" classes","—",copyLink("volunteer",v)])];
+  return [kgrid(kc("Donors",String(S.donors.length),inr(raised())+" given",{}),kc("Donors we can reach",reach+"%",np?np+" with no number":"everyone",{p:reach/tg.reach,got:reach,goal:tg.reach}),kc("Volunteers",String(vols.length),"have taught a class",{}),kc("Personal pages",String(S.donors.length+vols.length),"links ready to send",{})),
+    sect("What to do next","Suggestions from your own records.",el("div",{className:"stack"},...sugg().P)),
+    sect("What people receive","A WhatsApp message with a link to their own page. No app, no sign-up.",paneReceive()[0]),
+    rawTable("Raw data: donors and volunteers",["Name","Role","Contribution","We have a number","Personal page"],rows,"people.csv")];
+}
+const PAGES={whatsapp:()=>{const a=paneWhatsApp();return S.imports&&S.imports.length?[...a,rawTable("Import history",["When","Gifts added","Classes added","Left out"],S.imports.map(x=>[new Date(x.at).toLocaleString("en-IN"),String(x.donations),String(x.classes),String(x.skipped)]),"imports.csv")]:a},
+  sources:paneSources,overview:pgOverview,funding:pgFunding,classes:pgClasses,students:pgStudents,people:pgPeople,targets:paneTargets,records:paneRecords};
 function drawTeam(){
-  $("#tabs").replaceChildren(...TABS.map(t=>{const b=el("button",{textContent:t,className:t===tab?"on":""});b.onclick=()=>{if(ctl)ctl.abort();tab=t;drawTeam()};return b}));
-  $("#pane").replaceChildren(...{"Add from WhatsApp":paneWhatsApp,"This week":paneWeek,"Targets":paneTargets,"Insights":paneInsights,"What people receive":paneReceive,"Data sources":paneSources,"Records":paneRecords}[tab]());
+  $("#tside").replaceChildren(...NAV.flatMap(([g,items])=>[el("h4",{textContent:g}),...items.map(([id,l,sub])=>{const b=el("button",{className:id===tab?"on":"","aria-current":id===tab?"page":null},el("span",{textContent:l}),el("small",{textContent:sub}));b.onclick=()=>setTab(id);return b})]));
+  $("#tt").textContent=HEAD[tab][0];$("#ts").textContent=HEAD[tab][1];
+  $("#pane").replaceChildren(...PAGES[tab]());
 }
 const go=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 function drawThread(){
@@ -1257,7 +1427,7 @@ function openTeam(){if(sb&&!team){signIn();return}showTeam(true)}
 $("#teamlink").onclick=e=>{e.preventDefault();openTeam()};$("#teamfoot").onclick=openTeam;
 $("#exit").onclick=()=>showTeam(false);
 if(sb)$("#reset").hidden=true;
-$("#reset").onclick=()=>{S=fresh();tab="Add from WhatsApp";refresh();toast("Demo reset")};
+$("#reset").onclick=()=>{S=fresh();tab="overview";refresh();toast("Demo reset")};
 (async()=>{
   if(sb){
     try{

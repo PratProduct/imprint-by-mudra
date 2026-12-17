@@ -330,6 +330,19 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .giftpick input{flex:1;accent-color:var(--accent);height:26px}
 .giftpick output{font:700 19px var(--display);color:var(--night);min-width:78px;text-align:right}
 .drive .cap{margin-top:6px}
+.cta{background:var(--night);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cta h3{font-size:15.5px;color:var(--sun);font-weight:600}
+.cta .big2{color:#fff;font-size:clamp(23px,2.8vw,32px)}
+.cta p:not(.big2){color:var(--nightmuted);font-size:15.5px}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2px}
+.m4{position:relative;aspect-ratio:16/10;border:3px solid #fff;border-radius:7px;background:#3d41a8;overflow:hidden}
+.m4 s{position:absolute;left:0;right:0;bottom:0;background:var(--sun)}
+.cta-btn{align-self:flex-start;border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:13px 26px;font:700 17px var(--body);cursor:pointer;margin-top:auto;transition:transform .2s,background .2s}
+.cta-btn:hover,.cta-btn:focus-visible{background:#fff;transform:translateY(-2px)}
+.dfull{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.dfull.open{grid-template-rows:1fr;margin-top:14px}
+.dfull>div{overflow:hidden;min-height:0}
+.dfull .drive{max-width:780px}
 /* act 2: chart on white */
 .chart{background:var(--card);border-radius:22px;padding:22px 22px 16px;margin-top:22px}
 .act .months{height:190px}
@@ -460,19 +473,28 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
             <div class="row"><button id="k1" class="on">With 1 laptop</button><button id="k4">With the new lab: 4 computers</button></div>
             <p class="hint" id="ksay"></p>
           </div>
+          <div class="cta" id="cta">
+            <h3>Help fund the lab</h3>
+            <p class="big2" id="ctah"></p>
+            <p id="ctap"></p>
+            <div class="mini4" id="mini4"></div>
+            <button class="cta-btn" id="ctabtn"></button>
+          </div>
+        </div>
+        <div class="dfull" id="dfull"><div>
           <div class="drive" id="drive">
             <h3>The computer lab drive</h3>
             <p class="big2" id="a1p"></p>
             <div class="pcs2" id="pcs2"></div>
             <ol class="steps" id="road"></ol>
-            <p class="links"><button id="trygift" aria-expanded="false">Try a gift</button><button id="seegifts">See gifts by size</button></p>
+            <p class="links"><button id="trygift" aria-expanded="false">Try a gift</button><button id="seegifts">See gifts by size</button><button id="hidedrive">Hide the details</button></p>
             <div class="giftbox" id="giftbox"><div class="giftpick">
               <input type="range" id="gift" min="0" max="18000" step="500" value="0" aria-label="Preview a gift">
               <output id="giftout">₹0</output>
             </div></div>
             <p class="cap" id="giftsay"></p>
           </div>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -1085,13 +1107,22 @@ function drawBuilt(){
   const lab=S.stage>=3?1:0;
   const n=(num,label,sub,fn)=>{const b=el("button",{className:"bn"},el("b",{textContent:String(num)}),el("span",{textContent:label}),sub?el("i",{textContent:sub}):null);b.onclick=fn;return b};
   $("#builtnums").replaceChildren(
-    n(lab,"computer "+(lab===1?"lab":"labs")+" established",lab?"":"1 on the way, funded "+Math.round(Math.min(100,raised()/TARGET*100))+"%",()=>go("drive")),
+    n(lab,"computer "+(lab===1?"lab":"labs")+" established",lab?"":"1 on the way, funded "+Math.round(Math.min(100,raised()/TARGET*100))+"%",()=>openDrive()),
     n(BUILT.science,"science labs established","In government schools in Tirupati",()=>open_("Science labs",el("p",{textContent:"Set up in government schools in Tirupati, so children can mix, measure and look into things. A chapter on cells can end with a child bending over a microscope."}))),
     n(BUILT.schools,"government schools reached","All in and around Tirupati",()=>{const d=document.querySelector(".where2");d.open=true;d.scrollIntoView({behavior:"smooth"})}));
 }
 let giftV=0;
+function openDrive(gift){
+  $("#dfull").classList.add("open");
+  setTimeout(()=>$("#drive").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}),60);
+  if(gift&&!$("#giftbox").classList.contains("open"))$("#trygift").click();
+}
 function drawDrive(){
   const r=raised(),left=Math.max(0,TARGET-r),np=S.donors.length;
+  $("#ctah").textContent=left?"Give them a screen of their own.":"The lab is fully funded.";
+  $("#ctap").textContent=left?inr(left)+" more completes four computers: five students to a screen instead of twenty around one laptop.":"Thank you. Next: computers ordered, delivered, then the first class.";
+  $("#mini4").replaceChildren(...[0,1,2,3].map(k=>{const f=Math.min(1,Math.max(0,(r-k*PC)/PC));return el("div",{className:"m4","aria-hidden":"true"},el("s",{style:"height:"+f*100+"%"}))}));
+  $("#ctabtn").textContent=left?"Fund a computer":"See the lab steps";
   $("#a1p").textContent=inr(r)+" of "+inr(TARGET)+(left?". "+inr(left)+" to go.":". Fully funded.");
   $("#pcs2").replaceChildren(...[0,1,2,3].map(k=>{
     const f=Math.min(1,Math.max(0,(r-k*PC)/PC)),f2=Math.min(1,Math.max(0,(r+giftV-k*PC)/PC));
@@ -1107,6 +1138,8 @@ function drawDrive(){
 }
 $("#gift").oninput=e=>{giftV=+e.target.value;drawDrive()};
 $("#trygift").addEventListener("click",()=>drawDrive());
+$("#ctabtn").onclick=()=>openDrive(raised()<TARGET);
+$("#hidedrive").onclick=()=>{$("#dfull").classList.remove("open");$("#cta").scrollIntoView({behavior:"smooth",block:"center"})};
 function drawActs(){
   drawBuilt();drawDrive();
   const keys=[...new Set(S.sessions.map(x=>x.date.slice(0,7)))].sort(),first=keys[0]||"2025-08",nowM="2026-12";
@@ -1148,7 +1181,7 @@ function drawImpact(){
   $("#learn").textContent="What didn’t go to plan: "+lo[0]+" improved least ("+lo[1]+"%, below our "+M.goal+"% goal). We’ll check attendance there before drawing conclusions. (Sample data.)";
   const left=Math.max(0,TARGET-raised());
   $("#ask").replaceChildren(el("p",{},el("b",{textContent:left?inr(left)+" more finishes the lab.":"The lab is fully funded."}),el("span",{textContent:left?" Four computers means five students to a screen instead of twenty around one laptop.":" Next: the first class taught in it."})),
-    (()=>{const b=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});b.onclick=()=>{go("drive");if(left&&!$("#giftbox").classList.contains("open"))$("#trygift").click()};return b})());
+    (()=>{const b=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});b.onclick=()=>openDrive(left>0);return b})());
   $("#a3p").textContent=pct+"% of "+tested+" students tested improved on a 20-point speaking check. Counted, measured and modelled figures are labelled.";
   $("#prov").textContent="Counted: records we logged, such as classes, seats and gifts. Measured: results from before-and-after checks. Modelled: calculated from other figures. "+(sb?"":"All figures on this page are sample data. ")+"Sources: WhatsApp class logs reviewed by the team, speaking checks, the team’s lab checklist.";
 }
@@ -1174,7 +1207,7 @@ function drawTargets(){
     how("An outcome is a measured change in students. Spoken English has a before-and-after speaking check. Career choices and unique children have no measurement yet, so nothing is claimed for them.","speaking checks (sample)"));
   const tiles=[
     kp(2,"Computer lab funding","all time",Math.round(raised()/TARGET*100)+"%",inr(raised())+" of "+inr(TARGET),raised(),TARGET,drillMoney,["Money received in gifts, divided by the ₹72,000 target for four computers (₹18,000 each). Cumulative since the drive began. Gifts are read from the WhatsApp group and confirmed by the team; they are not yet matched to bank statements.","WhatsApp group, reviewed by the team"]),
-    kp(2,"Computers working","right now",(S.stage>=3?4:0)+" of "+tg.computers,"Lab set up and running",S.stage>=3?4:0,tg.computers,()=>go("drive"),["Computers working in a set-up lab, divided by the target of "+tg.computers+". Counted only after the team ticks “Lab set up”.","Team checklist"]),
+    kp(2,"Computers working","right now",(S.stage>=3?4:0)+" of "+tg.computers,"Lab set up and running",S.stage>=3?4:0,tg.computers,()=>openDrive(),["Computers working in a set-up lab, divided by the target of "+tg.computers+". Counted only after the team ticks “Lab set up”.","Team checklist"]),
     kp(2,"Students per class","2026",String(size),"Target "+tg.size,size,tg.size,drillSeats,["Total students across 2026 classes, divided by the number of 2026 classes. These are seats, not unique children.","Head counts in class logs"]),
     kp(4,"Classes held","2026",gotC+" of "+goalC,"Across four subjects",gotC,goalC,()=>drillClasses(yr,"Classes in 2026"),["Classes logged in 2026, divided by the yearly targets for the four subjects. A class counts only with a date, a subject and a head count. Targets are set by the team.","WhatsApp group, reviewed by the team"],mm),
     out];

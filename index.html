@@ -281,7 +281,11 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .sub{color:var(--muted);font-size:17px;margin:10px 0 0;max-width:62ch}
 .sub.small{font-size:14.5px;margin-top:18px}
 .mini3{font-size:18px;margin:30px 0 4px}
-#a2n{text-align:center;white-space:pre-line;margin:22px auto 0;max-width:64ch;font-size:18px;line-height:1.7;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.fc{background:var(--card);border-radius:16px;padding:16px 18px;text-align:center}
+.fc b{display:block;font:700 clamp(28px,3vw,38px)/1.05 var(--display);color:var(--night);font-variant-numeric:tabular-nums}
+.fc span{display:block;font-size:15px;color:var(--ink);margin-top:4px}
+.fc i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
 #taught .more{text-align:center}
 .cap,.hint{color:var(--muted);font-size:14px;margin-top:8px}
 .more{margin-top:18px}
@@ -520,7 +524,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
           <div class="key" id="key"></div>
           <p class="hint">Each block is one class, coloured by subject. Tap a month or a subject to look closer.</p>
         </div>
-        <p class="sub" id="a2n"></p>
+        <div class="facts" id="a2n"></div>
         <p class="more"><button id="seekids">Try the one-laptop classroom</button></p>
       </div>
     </section>
@@ -1165,7 +1169,11 @@ function drawActs(){
   $("#a2h").textContent=S.sessions.length+" classes since "+mon(first).replace(" ’"," 20")+", taught by "+vols+" volunteers.";
   $("#a2p").textContent="Classes run on volunteers’ time, whether or not we’re raising money. The lab changes how they feel: from twenty children around one laptop to five to a screen.";
   const tot=S.sessions.length,sts=seats(S.sessions);
-  $("#a2n").textContent=(top?"Mostly "+top[0]+": "+top[1]+" of "+tot+" classes.\n":"")+"A typical class has "+Math.round(sts/Math.max(1,tot))+" students."+(quiet.length?"\nNo classes in "+quiet.map(mon).join(" or ")+".":"")+"\n"+tot+" classes filled "+sts.toLocaleString("en-IN")+" seats. Unique children: not counted yet.";
+  const fc=(v,l,n)=>el("div",{className:"fc"},el("b",{textContent:String(v)}),el("span",{textContent:l}),n?el("i",{textContent:n}):null);
+  $("#a2n").replaceChildren(top?fc(top[1]+" of "+tot,"classes were "+top[0]):null,
+    fc(Math.round(sts/Math.max(1,tot)),"students in a typical class"),
+    quiet.length?fc(quiet.length+(quiet.length===1?" month":" months"),"with no classes",quiet.map(mon).join(", ")):null,
+    fc(sts.toLocaleString("en-IN"),"seats filled by "+tot+" classes","Unique children: not counted yet"));
   $("#ct").textContent="Classes held each month, "+mon(first)+" to "+mon(past[past.length-1]||first)+" (December not yet complete)";
   drawImpact();drawTargets();
 }

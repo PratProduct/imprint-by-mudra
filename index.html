@@ -365,6 +365,17 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .act.seen .month s{animation:grow .6s both;transform-origin:bottom}
 .act.seen .month:nth-child(2n) s{animation-delay:.06s}.act.seen .month:nth-child(3n) s{animation-delay:.12s}.act.seen .month:nth-child(5n) s{animation-delay:.18s}
 /* act 3: indicator scorecard */
+.oc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;border-top:3px solid var(--night)}
+.or{display:flex;gap:12px;padding:16px 18px 10px 0}
+.or+.or{padding-left:18px;border-left:1.5px solid #c3c7ee}
+.or i{flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;border:2px dashed #9aa0d8}
+.or.on i{background:var(--good);border:2px solid var(--good)}
+.or b{display:block;font:700 17px var(--display);color:#5b60a8}
+.or.on b{color:var(--night)}
+.or span{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:2px}
+.or.on span{color:var(--good)}
+.or em{display:block;font-style:normal;font-size:13.5px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.oc{grid-template-columns:1fr}.or+.or{padding-left:0;border-left:0;border-top:1.5px solid #c3c7ee}}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px;border-top:3px solid var(--night)}
 .kp{box-sizing:border-box;padding:16px 20px;border-left:1.5px solid #c3c7ee;border-bottom:1.5px solid #c3c7ee}
 .kb{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
@@ -540,7 +551,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
           <div class="pn" id="byschool"></div>
         </div>
         <p class="learn" id="learn"></p>
-        <h3 class="mini3">Against our targets</h3>
+        <h3 class="mini3">What we can measure about students</h3>
         <p class="sub small" id="a3t"></p>
         <div id="targets"></div>
         <p class="prov" id="prov"></p>
@@ -1209,34 +1220,13 @@ function drawImpact(){
   $("#prov").textContent="Counted: records we logged, such as classes, seats and gifts. Measured: results from before-and-after checks. Modelled: calculated from other figures. "+(sb?"":"All figures on this page are sample data. ")+"Sources: WhatsApp class logs reviewed by the team, speaking checks, the team’s lab checklist.";
 }
 function drawTargets(){
-  const tg=S.targets={...TARGET_DEFAULTS,...(S.targets||{})};
-  const yr=S.sessions.filter(s=>s.date.startsWith("2026")),n=t=>yr.filter(s=>s.type===t).length,size=yr.length?Math.round(seats(yr)/yr.length):0;
-  const subj=["Spoken English","Career counselling","First aid","Good touch, bad touch"],gotC=subj.reduce((a,t)=>a+n(t),0),goalC=subj.reduce((a,t)=>a+tg[t],0);
-  const stt=p=>p>=1?["Achieved","var(--good)"]:p>=.9?["On track","var(--good)"]:p>=.7?["Close","#a66b00"]:["Behind","var(--accent)"];
-  const bullet=(got,goal)=>{const p=goal?got/goal:0,sc=Math.max(1.2,p*1.04),c=stt(p)[1];return el("span",{className:"trk"},el("i",{style:"width:"+Math.min(100,p/sc*100)+"%;background:"+c}),el("u",{style:"left:"+100/sc+"%"}))};
-  const ind=[];
-  const DQ=sb?"Counted":"Sample";
-  const dq=period=>el("span",{className:"dq"+(sb?" ok":""),textContent:DQ+" · "+period});
-  const how=(text,source)=>el("details",{className:"how"},el("summary",{textContent:"How it’s counted"}),el("p",{textContent:text+" Source: "+source+"."}));
-  const kp=(span,label,period,big,small,got,goal,fn,info,extra)=>{
-    const p=goal?got/goal:0,[w,c]=stt(p);ind.push(p);
-    const b=el("button",{className:"kb","aria-label":label+": "+small+", "+w},el("span",{className:"kl"},label,dq(period)),
-      el("span",{className:"kv"},el("b",{textContent:big}),el("em",{textContent:small})),bullet(got,goal),el("span",{className:"ks",style:"color:"+c,textContent:w}),extra||null);
-    b.onclick=fn;return el("div",{className:"kp s"+span},b,how(info[0],info[1]))};
-  const mm=el("span",{className:"mm"},...subj.map(t=>{const p=tg[t]?n(t)/tg[t]:0;return el("span",{},el("em",{textContent:t}),el("span",{className:"trk sm"},el("i",{style:"width:"+Math.min(100,p/Math.max(1.2,p*1.04)*100)+"%;background:"+stt(p)[1]}),el("u",{style:"left:"+100/Math.max(1.2,p*1.04)+"%"})),el("em",{textContent:n(t)+"/"+tg[t]}))}));
-  const out=el("div",{className:"kp s2 unk"},el("span",{className:"kl"},"Outcomes measured",dq("2026")),el("span",{className:"kv"},el("b",{textContent:"1 of 3"}),el("em",{textContent:"Spoken English is measured. The others aren’t yet."})),
-    el("span",{className:"pips"},...[["Spoken English",1],["Career choices",0],["Children reached",0]].map(([t,on])=>el("span",{},el("i",{className:on?"on":""}),t))),
-    el("span",{className:"ks",textContent:"First check: a short speaking test before and after a term."}),
-    how("An outcome is a measured change in students. Spoken English has a before-and-after speaking check. Career choices and unique children have no measurement yet, so nothing is claimed for them.","speaking checks (sample)"));
-  const tiles=[
-    kp(2,"Computer lab funding","all time",Math.round(raised()/TARGET*100)+"%",inr(raised())+" of "+inr(TARGET),raised(),TARGET,drillMoney,["Money received in gifts, divided by the ₹72,000 target for four computers (₹18,000 each). Cumulative since the drive began. Gifts are read from the WhatsApp group and confirmed by the team; they are not yet matched to bank statements.","WhatsApp group, reviewed by the team"]),
-    kp(2,"Computers working","right now",(S.stage>=3?4:0)+" of "+tg.computers,"Lab set up and running",S.stage>=3?4:0,tg.computers,()=>openDrive(),["Computers working in a set-up lab, divided by the target of "+tg.computers+". Counted only after the team ticks “Lab set up”.","Team checklist"]),
-    kp(2,"Students per class","2026",String(size),"Target "+tg.size,size,tg.size,drillSeats,["Total students across 2026 classes, divided by the number of 2026 classes. These are seats, not unique children.","Head counts in class logs"]),
-    kp(4,"Classes held","2026",gotC+" of "+goalC,"Across four subjects",gotC,goalC,()=>drillClasses(yr,"Classes in 2026"),["Classes logged in 2026, divided by the yearly targets for the four subjects. A class counts only with a date, a subject and a head count. Targets are set by the team.","WhatsApp group, reviewed by the team"],mm),
-    out];
-  const hit=ind.filter(p=>p>=.9).length;
-  $("#a3t").textContent=hit+" of "+ind.length+" targets on track or better. The line on each bar is the target.";
-  $("#targets").replaceChildren(el("div",{className:"kpis"},...tiles));
+  const items=[["Spoken English",1,"A short speaking check at the start and end of each term."],
+    ["Career choices",0,"Next step: ask Class 10 students three months later."],
+    ["Children reached",0,"Next step: photograph the attendance register so we count names, not seats."]];
+  const on=items.filter(x=>x[1]).length;
+  $("#a3t").textContent=on+" of "+items.length+" student outcomes is measured so far. We don’t claim the rest.";
+  $("#targets").replaceChildren(el("div",{className:"oc"},...items.map(([t,m,n])=>el("div",{className:"or"+(m?" on":"")},el("i"),el("div",{},el("b",{textContent:t}),el("span",{textContent:m?"Measured":"Not measured yet"}),el("em",{textContent:n}))))),
+    el("details",{className:"how"},el("summary",{textContent:"How it’s counted"}),el("p",{textContent:"An outcome is a measured change in students. Spoken English has a before-and-after check. Career choices and unique children have no measurement yet, so nothing is claimed for them. "+(sb?"":"Figures here are sample data.")})));
 }
 $("#seegifts").onclick=drillMoney;
 $("#trygift").onclick=e=>{const o=$("#giftbox").classList.toggle("open");e.target.setAttribute("aria-expanded",o);e.target.textContent=o?"Hide the gift preview":"Try a gift";if(!o){giftV=0;$("#gift").value=0;drawDrive()}};

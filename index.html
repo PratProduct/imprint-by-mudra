@@ -212,14 +212,21 @@ dialog::backdrop{background:rgb(15 13 45 / .66)}
 .mini div.hot{border-color:var(--accent);box-shadow:0 0 0 3px #f9cdd2;font-weight:600}
 /* team */
 #team{min-height:80vh;background:var(--paper2)}
-.tshell{display:grid;grid-template-columns:276px 1fr;max-width:1360px;margin:0 auto}
-.tside{position:sticky;top:73px;align-self:start;height:calc(100vh - 73px);overflow:auto;background:#fff;border-right:1.5px solid var(--line);padding:18px 14px 30px}
-.tside h4{font:700 14px var(--display);color:var(--night);margin:18px 10px 6px}
-.tside h4:first-child{margin-top:4px}
-.tside button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;border-radius:10px;cursor:pointer;font:600 15px var(--body);color:var(--ink)}
-.tside button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:1px}
+.tside{position:sticky;top:73px;align-self:start;height:calc(100vh - 73px);display:flex;flex-direction:column;background:#fff;border-right:1.5px solid var(--line)}
+.tnav{flex:1;overflow:auto;padding:8px 8px 12px}
+.tadd{border-top:1.5px solid var(--line);background:var(--paper2);padding:4px 8px 10px}
+.tg h4{font:600 12px var(--body);color:var(--muted);margin:14px 10px 4px}
+.tnav .tg:first-child h4,.tadd .tg h4{margin-top:8px}
+.tside button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;height:33px;padding:0 10px;border-radius:6px;cursor:pointer;font:500 14px var(--body);color:var(--ink)}
+.tside button .lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tside button em{font-style:normal;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tside .dot{flex:0 0 8px;height:8px;border-radius:50%}
+.tside .dot.none{background:transparent;border:1.5px solid #c3c7ee}
 .tside button:hover,.tside button:focus-visible{background:var(--paper2)}
-.tside button.on{background:var(--night);color:#fff}.tside button.on small{color:var(--nightmuted)}
+.tadd button:hover,.tadd button:focus-visible{background:#fff}
+.tside button.on{background:#e4e6f8;box-shadow:inset 3px 0 0 var(--night);font-weight:700;color:var(--night)}
+.tside button.on em{color:var(--night)}
+.tshell{display:grid;grid-template-columns:248px 1fr;max-width:1360px;margin:0 auto}
 .tmain{padding:26px 34px 70px;min-width:0}
 .thead h2{font-size:clamp(26px,3vw,36px)}.thead p{color:var(--muted);margin-top:4px;max-width:70ch}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
@@ -262,9 +269,12 @@ button.kc:hover,button.kc:focus-visible{transform:translateY(-3px);border-color:
 .banner{margin-top:16px;padding:10px 14px;border:2px dashed #9aa0d8;border-radius:12px;color:#5b60a8;font-size:14.5px}
 @media(max-width:1000px){
   .tshell{grid-template-columns:1fr}
-  .tside{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1.5px solid var(--line)}
-  .tside h4,.tside button small{display:none}
-  .tside button{width:auto;white-space:nowrap;flex:0 0 auto;border:1.5px solid var(--line)}
+  .tside{position:static;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1.5px solid var(--line)}
+  .tnav,.tadd{display:flex;flex:0 0 auto;gap:6px;padding:8px;overflow:visible}
+  .tadd{border-top:0;border-left:1.5px solid var(--line)}
+  .tg{display:flex;gap:6px}
+  .tg h4,.tside button em{display:none}
+  .tside button{width:auto;white-space:nowrap;flex:0 0 auto;border:1.5px solid var(--line);height:34px}
   .tmain{padding:18px 16px 50px}.two,.srs{grid-template-columns:1fr}
 }
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
@@ -1239,11 +1249,16 @@ const PROJECTS=[
   {id:"career-counselling",kind:"class",name:"Career counselling",subject:"Career counselling",blurb:"Sessions with local professionals on what comes after school."},
   {id:"first-aid",kind:"class",name:"First aid",subject:"First aid",blurb:"Basic first aid that every student can use."},
   {id:"good-touch-bad-touch",kind:"class",name:"Good touch, bad touch",subject:"Good touch, bad touch",blurb:"Body safety for children, taught with care."}];
-const projSub=p=>{if(p.id==="computer")return Math.round(raised()/TARGET*100)+"% funded";if(p.id==="science")return "Completed (sample)";const t=T()[p.subject],n=S.sessions.filter(x=>x.type===p.subject&&x.date.startsWith("2026")).length;return n+" of "+t+" classes in 2026"};
-const navGroups=()=>[["Add data",[["whatsapp","Add from WhatsApp","Read gifts and classes from a chat"],["sheet","Google Sheet or CSV","Import rows from a sheet"],["sources","Other sources","What else you could connect"]]],
-  ["Fundraising projects",PROJECTS.filter(p=>p.kind==="fund").map(p=>["p-"+p.id,p.name,projSub(p)])],
-  ["Class projects",PROJECTS.filter(p=>p.kind==="class").map(p=>["p-"+p.id,p.name,projSub(p)])],
-  ["Insights across projects",[["overview","Overview","What needs you this week"],["funding","Funding","Gifts, risk and shortfall"],["classes","Classes","Delivery and who teaches"],["students","Students","Outcomes and who improved"],["people","Donors and volunteers","Contact and personal pages"],["targets","Targets","What you are aiming for"],["records","All records","Raw data and export"]]]];
+const projMeta=p=>{
+  if(p.id==="computer"){const q=raised()/TARGET;return [Math.round(q*100)+"%",sOf(q)[1],Math.round(q*100)+"% funded"]}
+  if(p.id==="science")return ["Done","var(--good)","Completed (sample)"];
+  const t=T()[p.subject],n=S.sessions.filter(x=>x.type===p.subject&&x.date.startsWith("2026")).length,q=t?n/t:0;
+  return [n+"/"+t,sOf(q)[1],n+" of "+t+" classes in 2026"]};
+const navGroups=()=>[
+  ["Fundraising projects",PROJECTS.filter(p=>p.kind==="fund").map(p=>{const m=projMeta(p);return ["p-"+p.id,p.name,m[2],m[0],m[1]]})],
+  ["Class projects",PROJECTS.filter(p=>p.kind==="class").map(p=>{const m=projMeta(p);return ["p-"+p.id,p.name,m[2],m[0],m[1]]})],
+  ["Insights across projects",[["overview","Overview","What needs you this week"],["funding","Funding","Gifts, risk and shortfall"],["classes","Classes","Delivery and who teaches"],["students","Students","Outcomes and who improved"],["people","Donors and volunteers","Contact and personal pages"],["targets","Targets","What you are aiming for"],["records","All records","Raw data and export"]]],
+  ["Add data",[["whatsapp","Add from WhatsApp","Read gifts and classes from a chat"],["sheet","Google Sheet or CSV","Import rows from a sheet"],["sources","Other sources","What else you could connect"]]]];
 const HEAD={whatsapp:["Add from WhatsApp","Drop in a chat export. Claude reads it, you check every item, then it is saved."],sheet:["Google Sheet or CSV","Import rows from a sheet. Pick the project first, check the rows, then save."],sources:["Other sources","What you could connect next. The first two work today."],overview:["Overview","What needs you, the numbers that matter, and the data behind them."],funding:["Funding","Where the money came from, how fragile it is, and what to do next."],classes:["Classes","What was taught, who carried it, and where the gaps are."],students:["Students","What changed for students, and how we know. Sample data for now."],people:["Donors and volunteers","Who to thank, who to ask, and what each person receives."],targets:["Targets","Set what you are aiming for. The public page uses these."],records:["All records","Every donor and class, searchable and exportable."]};
 const setTab=id=>{if(ctl)ctl.abort();tab=id;drawTeam();scrollTo({top:0,behavior:"instant"})};
 const T=()=>(S.targets={...TARGET_DEFAULTS,...(S.targets||{})});
@@ -1431,7 +1446,10 @@ function pgClassProject(p){
 const PAGES={whatsapp:()=>{const a=paneWhatsApp();return S.imports&&S.imports.length?[...a,rawTable("Import history",["When","Gifts added","Classes added","Left out"],S.imports.map(x=>[new Date(x.at).toLocaleString("en-IN"),String(x.donations),String(x.classes),String(x.skipped)]),"imports.csv")]:a},
   sheet:paneSheet,sources:paneSources,overview:pgOverview,funding:pgFunding,classes:pgClasses,students:pgStudents,people:pgPeople,targets:paneTargets,records:paneRecords};
 function drawTeam(){
-  $("#tside").replaceChildren(...navGroups().flatMap(([g,items])=>[el("h4",{textContent:g}),...items.map(([id,l,sub])=>{const b=el("button",{className:id===tab?"on":"","aria-current":id===tab?"page":null},el("span",{textContent:l}),el("small",{textContent:sub}));b.onclick=()=>setTab(id);return b})]));
+  const mk=([id,l,sub,m,dot])=>{const on=id===tab,b=el("button",on?{className:"on","aria-current":"page",title:sub}:{title:sub},el("i",{className:"dot"+(dot?"":" none"),style:dot?"background:"+dot:""}),el("span",{className:"lb",textContent:l}),m?el("em",{textContent:m}):null);b.onclick=()=>setTab(id);return b};
+  const grp=([g,items])=>el("div",{className:"tg"},el("h4",{textContent:g}),...items.map(mk));
+  const gs=navGroups();
+  $("#tside").replaceChildren(el("nav",{className:"tnav"},...gs.filter(g=>g[0]!=="Add data").map(grp)),el("div",{className:"tadd"},...gs.filter(g=>g[0]==="Add data").map(grp)));
   const pj=tab.startsWith("p-")?PROJECTS.find(x=>"p-"+x.id===tab):null;
   $("#tt").textContent=pj?pj.name:HEAD[tab][0];$("#ts").textContent=pj?pj.blurb:HEAD[tab][1];
   $("#pane").replaceChildren(...(pj?pgProject(pj):PAGES[tab]()));

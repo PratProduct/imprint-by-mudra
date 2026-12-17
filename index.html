@@ -294,15 +294,15 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .bn i{font-style:normal;color:var(--muted);font-size:13px;line-height:1.25}
 .bn:hover span,.bn:focus-visible span{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:3px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:stretch}
-.prob,.drive{background:var(--card);border-radius:20px;padding:18px 20px;min-width:0}
-.prob h3,.drive h3{font-size:15.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.story,.drive{background:var(--card);border-radius:20px;padding:18px 20px;min-width:0}
+.story h3,.drive h3{font-size:15.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
 .big2{font:700 clamp(19px,2.2vw,25px)/1.18 var(--display);color:var(--night)}
-.prob .kids{margin-top:8px;gap:10px}
-.prob .group{padding:8px 6px;gap:4px}
-.prob .kids .lap{width:60px}
-.prob .kidrow{gap:1px}
-.prob .kids .kid{width:26px}
-.prob .kids.n4 .kid{width:20px}
+.story .kids{margin-top:8px;gap:10px}
+.story .group{padding:8px 6px;gap:4px}
+.story .kids .lap{width:60px}
+.story .kidrow{gap:1px}
+.story .kids .kid{width:26px}
+.story .kids.n4 .kid{width:20px}
 .pcs2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .pcb{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:5px;border-radius:12px;transition:transform .2s,background .2s}
 .pcb:hover,.pcb:focus-visible{background:var(--paper2);transform:translateY(-3px)}
@@ -330,15 +330,18 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .giftpick input{flex:1;accent-color:var(--accent);height:26px}
 .giftpick output{font:700 19px var(--display);color:var(--night);min-width:78px;text-align:right}
 .drive .cap{margin-top:6px}
-.cta{background:var(--night);color:#fff;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.cta h3{font-size:15.5px;color:var(--sun);font-weight:600}
-.cta .big2{color:#fff;font-size:clamp(23px,2.8vw,32px)}
-.cta p:not(.big2){color:var(--nightmuted);font-size:15.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.ba figure{margin:0;background:var(--paper2);border-radius:16px;padding:14px;min-width:0}
+.ba figcaption{font-size:14.5px;color:var(--muted);margin-bottom:8px;min-height:3.1em}
+.ba figcaption b{display:block;font:700 16px var(--display);color:var(--accent)}
+.ba .after figcaption b{color:var(--good)}
+.ba .kids{margin-top:0}
+.act:not(.seen) .ba .after .group{opacity:0}
+.act.seen .ba .after .group{animation:vin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + var(--g,0)*.25s)}
+.ba .after .group:nth-child(2){--g:1}.ba .after .group:nth-child(3){--g:2}.ba .after .group:nth-child(4){--g:3}
 .mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2px}
 .m4{position:relative;aspect-ratio:16/10;border:3px solid #fff;border-radius:7px;background:#3d41a8;overflow:hidden}
 .m4 s{position:absolute;left:0;right:0;bottom:0;background:var(--sun)}
-.cta-btn{align-self:flex-start;border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:13px 26px;font:700 17px var(--body);cursor:pointer;margin-top:auto;transition:transform .2s,background .2s}
-.cta-btn:hover,.cta-btn:focus-visible{background:#fff;transform:translateY(-2px)}
 #drivedlg{width:min(820px,calc(100vw - 24px));max-height:92vh;overflow:auto}
 #drivedlg[open]{animation:vin .35s cubic-bezier(.2,.8,.2,1)}
 #drivedlg .dlgbox{padding:24px 28px}
@@ -386,9 +389,11 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .lg i.b{background:#aab0e0}.lg i.f{background:var(--night)}
 .sr{margin-top:14px}
 .learn{margin-top:14px;padding:12px 16px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
-.ask{margin-top:28px;background:var(--night);color:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ask p{font-size:17px;color:var(--nightmuted);max-width:60ch}.ask b{font:700 22px var(--display);color:#fff;display:block}
-.ask button{border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:11px 20px;font:700 15px var(--body);cursor:pointer}
+.ask{margin-top:16px;background:var(--night);color:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ask p{font-size:17px;color:var(--nightmuted);max-width:56ch}.ask b{font:700 22px var(--display);color:#fff;display:block}
+.ask button{border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:15px 28px;font:700 17px var(--body);cursor:pointer;animation:ring 2.6s ease-out infinite}
+.ask .mini4{max-width:240px;margin-top:12px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,194,14,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,194,14,0)}}
 .ask button:hover,.ask button:focus-visible{background:#fff}
 .prov{margin-top:14px;font-size:13px;color:var(--muted);max-width:90ch}
 .pips i.on{background:var(--good);border:2px solid var(--good)}
@@ -428,7 +433,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-@media(max-width:900px){.where2 .mapwrap,.duo,.duo2{grid-template-columns:1fr}.hl4{grid-template-columns:1fr 1fr}.hl:nth-child(3){border-left:0;padding-left:0}.kpis{grid-template-columns:1fr}.kp.s2,.kp.s4{grid-column:auto}.kp,.kp:nth-child(4){border-left:0;padding-left:0}.mm{grid-template-columns:1fr}}
+@media(max-width:900px){.where2 .mapwrap,.duo,.duo2,.ba{grid-template-columns:1fr}.hl4{grid-template-columns:1fr 1fr}.hl:nth-child(3){border-left:0;padding-left:0}.kpis{grid-template-columns:1fr}.kp.s2,.kp.s4{grid-column:auto}.kp,.kp:nth-child(4){border-left:0;padding-left:0}.mm{grid-template-columns:1fr}}
 @media(max-width:700px){.built{grid-template-columns:1fr}.bn+.bn{padding-left:0;border-left:0;border-top:1.5px solid #c3c7ee}}
 @media(max-width:700px){
   .thread{grid-template-columns:1fr}
@@ -439,7 +444,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
   .act{grid-template-columns:36px 1fr;gap:0 12px}.n{width:36px;height:36px;font-size:16px}.rail::before{left:16px;top:38px}
   .ticks span{font-size:11px}.chart{padding:14px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.act .g,.act .month s{visibility:visible!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.act .g,.act .month s{visibility:visible!important}.ba .after .group{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -469,22 +474,16 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
       <div class="body">
         <h2>What we’ve built.</h2>
         <div class="built" id="builtnums"></div>
-        <div class="duo">
-          <div class="prob" id="prob">
-            <h3>Why a computer lab is next</h3>
-            <p class="big2">Twenty children. One laptop. A very noisy room.</p>
-            <div class="kids" id="kids"></div>
-            <div class="row"><button id="k1" class="on">With 1 laptop</button><button id="k4">With the new lab: 4 computers</button></div>
-            <p class="hint" id="ksay"></p>
+        <div class="story" id="prob">
+          <h3>Why a computer lab is next</h3>
+          <p class="big2">Twenty children. One laptop. A very noisy room.</p>
+          <div class="ba">
+            <figure class="before"><figcaption><b>Today</b>Six can see the screen. The other fourteen are listening to the back of someone’s head.</figcaption><div class="kids" id="kidsA"></div></figure>
+            <figure class="after"><figcaption><b>With the lab</b>Five to a screen. Everyone can see, and most can take a turn at the keyboard.</figcaption><div class="kids" id="kidsB"></div></figure>
           </div>
-          <div class="cta" id="cta">
-            <h3>Help fund the lab</h3>
-            <p class="big2" id="ctah"></p>
-            <p id="ctap"></p>
-            <div class="mini4" id="mini4"></div>
-            <button class="cta-btn" id="ctabtn"></button>
-          </div>
+          <p class="hint">An illustration. We didn’t measure this.</p>
         </div>
+        <div class="ask" id="ask"></div>
         <dialog id="drivedlg" aria-label="The computer lab drive"><div class="dlgbox">
           <div class="drive" id="drive">
             <header class="dh"><h3>The computer lab drive</h3><button id="hidedrive" aria-label="Close">Close</button></header>
@@ -532,7 +531,6 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
         <h3 class="mini3">Against our targets</h3>
         <p class="sub small" id="a3t"></p>
         <div id="targets"></div>
-        <div class="ask" id="ask"></div>
         <p class="prov" id="prov"></p>
         <details class="where2"><summary>Where this could go next</summary>
           <div class="mapwrap">
@@ -707,16 +705,15 @@ const POSTS=[
 function drawPosts(){
   $("#posts").replaceChildren(...POSTS.map(([d,t,id,c])=>el("a",{className:"post",href:"https://www.instagram.com/mudra_ap/p/"+id+"/",target:"_blank",rel:"noopener",style:"border-top-color:"+c},el("small",{textContent:"@mudra_ap · "+d}),el("p",{textContent:t}),el("i",{textContent:"See the post ↗"}))));
 }
-function drawKids(pcs){
+function drawStory(){
   const kid=(i,far)=>`<svg class="kid${far?" far":""}" viewBox="0 0 48 64">${kidG(i,0,0,1)}</svg>`;
   const lap=`<svg class="lap" viewBox="0 0 96 70"><rect x="12" y="2" width="72" height="50" rx="7" fill="#2e3192"/><rect x="18" y="8" width="60" height="38" rx="3" fill="#1ba3dd"/><circle cx="48" cy="22" r="8" fill="#fff"/><path d="M32 46c0-20 32-20 32 0z" fill="#fff"/><path d="M2 56h92l-5 9a6 6 0 0 1-5 3H12a6 6 0 0 1-5-3z" fill="#2e3192"/></svg>`;
-  let h="";const per=20/pcs;
-  for(let g=0;g<pcs;g++){h+=`<div class="group">${lap}<div class="kidrow">`;
-    for(let i=0;i<per;i++)h+=kid(g*per+i,pcs===1&&i>5);
-    h+="</div></div>"}
-  const k=$("#kids");k.className="kids n"+pcs;k.innerHTML=h;
-  $("#k1").className=pcs===1?"on":"";$("#k4").className=pcs===4?"on":"";
-  $("#ksay").textContent=pcs===1?"Six can see the screen. The other fourteen are listening to the back of someone’s head. (An illustration, we didn’t measure this.)":"Five to a screen. Everyone can see, and most can take a turn at the keyboard.";
+  const build=pcs=>{let h="";const per=20/pcs;
+    for(let g=0;g<pcs;g++){h+=`<div class="group">${lap}<div class="kidrow">`;
+      for(let i=0;i<per;i++)h+=kid(g*per+i,pcs===1&&i>5);
+      h+="</div></div>"}
+    return h};
+  const a=$("#kidsA"),b=$("#kidsB");a.className="kids n1";a.innerHTML=build(1);b.className="kids n4";b.innerHTML=build(4);
 }
 function drawMonths(){
   const ms=[];for(let y=2025,m=8;y<2026||m<=12;m++){if(m>12){m=1;y++}ms.push(y+"-"+String(m).padStart(2,"0"))}
@@ -1127,10 +1124,6 @@ function openDrive(gift){
 }
 function drawDrive(){
   const r=raised(),left=Math.max(0,TARGET-r),np=S.donors.length;
-  $("#ctah").textContent=left?"Give them a screen of their own.":"The lab is fully funded.";
-  $("#ctap").textContent=left?inr(left)+" more completes four computers: five students to a screen instead of twenty around one laptop.":"Thank you. Next: computers ordered, delivered, then the first class.";
-  $("#mini4").replaceChildren(...[0,1,2,3].map(k=>{const f=Math.min(1,Math.max(0,(r-k*PC)/PC));return el("div",{className:"m4","aria-hidden":"true"},el("s",{style:"height:"+f*100+"%"}))}));
-  $("#ctabtn").textContent=left?"Fund a computer":"See the lab steps";
   $("#a1p").textContent=inr(r)+" of "+inr(TARGET)+(left?". "+inr(left)+" to go.":". Fully funded.");
   $("#pcs2").replaceChildren(...[0,1,2,3].map(k=>{
     const f=Math.min(1,Math.max(0,(r-k*PC)/PC)),f2=Math.min(1,Math.max(0,(r+giftV-k*PC)/PC));
@@ -1146,11 +1139,17 @@ function drawDrive(){
 }
 $("#gift").oninput=e=>{giftV=+e.target.value;drawDrive()};
 $("#trygift").addEventListener("click",()=>drawDrive());
-$("#ctabtn").onclick=()=>openDrive(raised()<TARGET);
 $("#hidedrive").onclick=()=>$("#drivedlg").close();
 $("#drivedlg").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+function drawAsk(){
+  const r=raised(),left=Math.max(0,TARGET-r);
+  const mini=el("div",{className:"mini4","aria-hidden":"true"},...[0,1,2,3].map(k=>{const f=Math.min(1,Math.max(0,(r-k*PC)/PC));return el("div",{className:"m4"},el("s",{style:"height:"+f*100+"%"}))}));
+  const btn=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});btn.onclick=()=>openDrive(left>0);
+  $("#ask").replaceChildren(el("div",{},el("b",{textContent:left?inr(left)+" more finishes the lab.":"The lab is fully funded."}),
+    el("p",{textContent:left?"Four computers means five students to a screen instead of twenty around one laptop.":"Next: computers ordered, delivered, then the first class."}),mini),btn);
+}
 function drawActs(){
-  drawBuilt();drawDrive();
+  drawBuilt();drawDrive();drawAsk();
   const keys=[...new Set(S.sessions.map(x=>x.date.slice(0,7)))].sort(),first=keys[0]||"2025-08",nowM="2026-12";
   const ms=[];for(let y=+first.slice(0,4),m=+first.slice(5);y<2026||m<=12;m++){if(m>12){m=1;y++}ms.push(y+"-"+String(m).padStart(2,"0"))}
   const past=ms.filter(x=>x<nowM),cnt=x=>S.sessions.filter(s=>s.date.startsWith(x)).length,quiet=past.filter(x=>x>first&&!cnt(x)),top=byType(S.sessions)[0],vols=new Set(S.sessions.map(x=>x.by).filter(Boolean)).size;
@@ -1188,9 +1187,6 @@ function drawImpact(){
         el("span",{className:"trk"},el("i",{style:"width:"+Math.min(100,r/sc(r)*100)+"%;background:"+c}),el("u",{style:"left:"+100/sc(r)+"%"})))}));
   const lo=[...M.schools].sort((a,b)=>a[1]-b[1])[0];
   $("#learn").textContent="What didn’t go to plan: "+lo[0]+" improved least ("+lo[1]+"%, below our "+M.goal+"% goal). We’ll check attendance there before drawing conclusions. (Sample data.)";
-  const left=Math.max(0,TARGET-raised());
-  $("#ask").replaceChildren(el("p",{},el("b",{textContent:left?inr(left)+" more finishes the lab.":"The lab is fully funded."}),el("span",{textContent:left?" Four computers means five students to a screen instead of twenty around one laptop.":" Next: the first class taught in it."})),
-    (()=>{const b=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});b.onclick=()=>openDrive(left>0);return b})());
   $("#a3p").textContent=pct+"% of "+tested+" students tested improved on a 20-point speaking check. Counted, measured and modelled figures are labelled.";
   $("#prov").textContent="Counted: records we logged, such as classes, seats and gifts. Measured: results from before-and-after checks. Modelled: calculated from other figures. "+(sb?"":"All figures on this page are sample data. ")+"Sources: WhatsApp class logs reviewed by the team, speaking checks, the team’s lab checklist.";
 }
@@ -1249,7 +1245,6 @@ $("#egg").onclick=()=>{
 function openTeam(){if(sb&&!team){signIn();return}showTeam(true)}
 $("#teamlink").onclick=e=>{e.preventDefault();openTeam()};$("#teamfoot").onclick=openTeam;
 $("#exit").onclick=()=>showTeam(false);
-$("#k1").onclick=()=>drawKids(1);$("#k4").onclick=()=>drawKids(4);
 if(sb)$("#reset").hidden=true;
 $("#reset").onclick=()=>{S=fresh();tab="Add from WhatsApp";refresh();toast("Demo reset")};
 (async()=>{
@@ -1260,7 +1255,7 @@ $("#reset").onclick=()=>{S=fresh();tab="Add from WhatsApp";refresh();toast("Demo
       await load();
     }catch(e){toast("Couldn’t reach the server.")}
   }
-  drawKids(1);drawPosts();drawMap();drawPrint();drawPublic();countUp();route();addEventListener("hashchange",route);
+  drawStory();drawPosts();drawMap();drawPrint();drawPublic();countUp();route();addEventListener("hashchange",route);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{threshold:.25});
   document.querySelectorAll(".act").forEach(a=>io.observe(a));
 })();

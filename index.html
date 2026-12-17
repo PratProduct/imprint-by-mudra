@@ -250,6 +250,15 @@ button.kc:hover,button.kc:focus-visible{transform:translateY(-3px);border-color:
 .rawbar button:hover,.lnk:hover{background:var(--night);color:#fff}
 .cnt{color:var(--muted);font-size:14px;margin-right:auto}
 .st{font-weight:600}
+.pick{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:18px}
+.pick h3{font-size:19px}.pick .row{margin-top:6px}
+.drop.locked{opacity:.8;border-style:dashed}
+.search.wide{width:100%;max-width:560px;margin:12px 0}
+.phead{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--night);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;color:var(--night)}
+.chip.sample{border-style:dashed;border-color:#9aa0d8;color:#5b60a8}
+.steps.wide{margin:14px 0 0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 10px 12px}
+.oc.one{grid-template-columns:1fr}
 .banner{margin-top:16px;padding:10px 14px;border:2px dashed #9aa0d8;border-radius:12px;color:#5b60a8;font-size:14.5px}
 @media(max-width:1000px){
   .tshell{grid-template-columns:1fr}
@@ -664,14 +673,15 @@ let team=false;
 let S;
 if(!sb){try{S=JSON.parse(localStorage.getItem("mudra-v2"))}catch(e){}if(!S||!S.donors)S=fresh()}
 else S={donors:[],sessions:[],stage:0,stamps:{},lastRead:"",updated:false};
-const rowD=r=>({id:r.id,name:r.name,amt:+r.amt,phone:r.phone,paidBy:r.paid_by||undefined,token:r.token});
+const rowD=r=>({id:r.id,name:r.name,amt:+r.amt,phone:r.phone,paidBy:r.paid_by||undefined,token:r.token,project:r.project||"computer"});
 const rowS=r=>({id:r.id,type:r.type,date:r.date,kids:r.kids,by:r.by_name});
 async function load(){
   if(!sb)return;
   if(team){
     const [d,s,c,v]=await Promise.all([sb.from("donors").select("*").order("id"),sb.from("sessions").select("*").order("date"),sb.from("settings").select("*").eq("id",1).single(),sb.from("volunteers").select("*")]);
     const err=d.error||s.error||c.error||v.error;if(err)throw err;
-    S={donors:d.data.map(rowD),sessions:s.data.map(rowS),stage:c.data.stage,stamps:c.data.stamps||{},lastRead:c.data.last_read,updated:c.data.updated,targets:c.data.targets,imports:c.data.imports||[],vtokens:Object.fromEntries(v.data.map(x=>[x.name,x.token]))};
+    const rd=d.data.map(rowD),gifts={};rd.filter(x=>x.project!=="computer").forEach(x=>(gifts[x.project]=gifts[x.project]||[]).push(x));
+    S={donors:rd.filter(x=>x.project==="computer"),gifts,sessions:s.data.map(rowS),stage:c.data.stage,stamps:c.data.stamps||{},lastRead:c.data.last_read,updated:c.data.updated,targets:c.data.targets,imports:c.data.imports||[],vtokens:Object.fromEntries(v.data.map(x=>[x.name,x.token]))};
   }else{
     const {data,error}=await sb.rpc("public_snapshot");if(error)throw error;
     S={donors:data.donors.map(d=>({name:"",amt:+d.amt})),sessions:data.sessions,stage:data.stage,stamps:data.stamps||{},targets:data.targets||{},lastRead:"",updated:false};
@@ -1008,7 +1018,7 @@ const hide=t=>t.replace(/[\w.+-]+@[\w.-]+/g,"[id hidden]").replace(/\+?\d[\dX \-
 const SOURCES=[
   ["WhatsApp group export","Donations, classes and head counts from the chats you already have.",1],
   ["A single message","Paste one update when you don’t want to export the whole group.",1],
-  ["Google Sheet","Keep your donor sheet as it is. Sync it every night."],
+  ["Google Sheet","Paste a sheet link or drop a CSV. Rows are checked before anything is saved. A nightly sync needs the backend.",1],
   ["Invoices and bills","Photograph the computer invoice. Match it to the money raised and show donors proof."],
   ["UPI or bank statement","Check that every “sent 4k” actually arrived."],
   ["Volunteer sign-up form","New Google Form responses become volunteers, matched to open classes."],
@@ -1019,7 +1029,7 @@ const SOURCES=[
 function paneWhatsApp(){
   stageEl=el("div",{});drawDrop();
   const step=(n,t,rows,hot)=>el("div",{className:"how"},el("div",{className:"mini"},...rows.map((r,i)=>el("div",{className:i===hot?"hot":"",textContent:r}))),el("b",{textContent:n+". "+t}));
-  return [stageEl,el("h3",{textContent:"How to export your chat",style:"font-size:25px;margin-top:38px"}),
+  return [projectPicker(1),el("h3",{textContent:"2. Add the chat",style:"font-size:23px;margin-top:26px"}),stageEl,el("h3",{textContent:"How to export your chat",style:"font-size:25px;margin-top:38px"}),
     el("div",{className:"hows"},step(1,"Open the group and tap its name",["‹  Mudra volunteers","hi all 🙏","class done, 22 kids","sent 4k"],0),
       step(2,"Scroll down, tap Export chat",["Media, links and docs","Starred messages","Export chat","Exit group"],2),
       step(3,"Choose Without media",["Export chat","Attach media","Without media","Cancel"],2)),
@@ -1039,15 +1049,32 @@ function paneSources(){
   return [el("h3",{textContent:"Data sources",style:"font-size:25px"}),
     el("div",{className:"sources"},...SOURCES.map(([n,d,live])=>{let b=null;
       if(!live){b=el("button",{textContent:"I’d want this"});b.onclick=()=>{b.textContent="Added to the wish list";b.disabled=true}}
+      else{const to={"Google Sheet":"sheet","WhatsApp group export":"whatsapp","A single message":"whatsapp"}[n];if(to){b=el("button",{textContent:"Open"});b.onclick=()=>setTab(to)}}
       return el("div",{className:"src"},el("b",{textContent:n}),el("p",{textContent:d}),el("span",{className:"badge"+(live?" live":""),textContent:live?"Works today":"Coming next"}),b?el("div",{className:"row"},b):null)}))];
+}
+let uploadProject=null;
+const projOf=id=>PROJECTS.find(x=>x.id===id);
+function projectPicker(step){
+  const grp=(label,kind)=>el("div",{},el("p",{className:"note",textContent:label}),el("div",{className:"row"},...PROJECTS.filter(x=>x.kind===kind).map(x=>{const b=el("button",{textContent:x.name,className:x.id===uploadProject?"on":"","aria-pressed":x.id===uploadProject});b.onclick=()=>{uploadProject=x.id;drawTeam()};return b})));
+  return el("div",{className:"pick"},el("h3",{textContent:step+". Which project is this data for?"}),el("p",{className:"note",textContent:"Gifts and classes are tagged to the project you choose, and anything that belongs to a different project is left out. Choose before you upload."}),grp("Fundraising","fund"),grp("Classes","class"));
+}
+const lockedDrop=()=>el("div",{className:"drop locked"},el("h3",{textContent:"Choose a project to unlock uploading",style:"font-size:21px"}),el("p",{className:"note",textContent:"This keeps every gift and class in the right project."}));
+function scopeItems(items){
+  const pj=projOf(uploadProject);let drop=0;
+  const out=items.filter(i=>{
+    if(pj.kind==="fund"){if(i.kind==="session"){drop++;return false}return true}
+    if(i.kind==="session"){if(!i.type||i.type===pj.subject){i.type=pj.subject;return true}drop++;return false}
+    drop++;return false});
+  return [out,drop];
 }
 function drawDrop(){
   const v=stageEl;v.replaceChildren();
+  if(!uploadProject){v.append(lockedDrop());return}
   const file=el("input",{type:"file",accept:".txt,.zip,text/plain,application/zip",hidden:true,id:"file"});
   file.onchange=()=>{if(file.files[0])readFile(file.files[0])};
   const pick=el("button",{textContent:"Choose the .txt or .zip"});pick.onclick=()=>file.click();
   const demo=el("button",{className:"primary",textContent:"Try it with a sample chat"});demo.onclick=()=>read(SAMPLE_CHAT,true);
-  const drop=el("div",{className:"drop"},el("h3",{textContent:"Drop your exported WhatsApp chat here",style:"font-size:23px"}),el("div",{className:"row",style:"justify-content:center"},demo,pick),file);
+  const drop=el("div",{className:"drop"},el("h3",{textContent:"Drop your exported WhatsApp chat here",style:"font-size:23px"}),el("p",{className:"note",textContent:"Adding to: "+projOf(uploadProject).name}),el("div",{className:"row",style:"justify-content:center"},demo,pick),file);
   drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
   drop.ondragleave=()=>drop.classList.remove("over");
   drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");const f=e.dataTransfer.files[0];if(f)readFile(f)};
@@ -1055,7 +1082,58 @@ function drawDrop(){
   const go=el("button",{textContent:"Read this message"});go.onclick=()=>{if(ta.value.trim())read(ta.value,false,true)};
   v.append(drop,ta,el("div",{className:"row"},go),el("p",{className:"note",textContent:"Nothing is saved until you confirm it. Phone numbers are removed before the AI sees anything."}));
 }
-function fail(msg){const b=el("button",{textContent:"Go back"});b.onclick=drawDrop;stageEl.replaceChildren(el("div",{className:"task red"},el("h3",{textContent:"That didn’t go through"}),el("p",{textContent:msg}),el("div",{className:"row"},b)))}
+function parseCSV(text){
+  const t=text.replace(/\r\n?/g,"\n").trim(),d=t.split("\n")[0].includes("\t")?"\t":",",rows=[];let row=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===d){row.push(c);c=""}else if(ch==="\n"){row.push(c);rows.push(row);row=[];c=""}else c+=ch}
+  row.push(c);rows.push(row);return rows.filter(r=>r.some(x=>x.trim()))}
+const normDate=x=>{x=String(x||"").trim();let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");m=x.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m)return(m[3].length===2?"20"+m[3]:m[3])+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");return x};
+function readSheet(text){
+  const pj=projOf(uploadProject),rows=parseCSV(text);
+  if(rows.length<2)return fail("I need a header row and at least one row of data.");
+  const h=rows[0].map(x=>x.trim().toLowerCase()),find=(...n)=>h.findIndex(x=>n.some(k=>x.includes(k)));
+  const items=[];let skipped=0;
+  if(pj.kind==="fund"){
+    const iN=find("name","donor","from"),iA=find("amount","gift","contribution","₹","rupee","inr"),iP=find("paid by","on behalf");
+    if(iN<0||iA<0)return fail("For "+pj.name+" I need a name column and an amount column. I found: "+rows[0].join(", ")+".");
+    rows.slice(1).forEach(r=>{const a=parseFloat(String(r[iA]||"").replace(/[^0-9.]/g,""));if(!(a>0)||!String(r[iN]||"").trim()){skipped++;return}
+      items.push({kind:"donation",name:r[iN].trim(),amount:a,paidBy:iP>=0&&r[iP]?r[iP].trim():undefined,quote:r.join(" | ")})});
+  }else{
+    const iD=find("date"),iV=find("volunteer","taught","teacher","by","name"),iK=find("student","kids","children","attend","count","head"),iT=find("subject","type","class","program");
+    if(iD<0||iK<0)return fail("For "+pj.name+" I need a date column and a students column. I found: "+rows[0].join(", ")+".");
+    rows.slice(1).forEach(r=>{if(!String(r[iD]||"").trim()){skipped++;return}
+      items.push({kind:"session",name:iV>=0?String(r[iV]||"").trim():"",type:iT>=0&&r[iT]?r[iT].trim():pj.subject,date:normDate(r[iD]),kids:parseInt(String(r[iK]||"").replace(/[^0-9]/g,""),10),quote:r.join(" | ")})});
+  }
+  review(items,text,false,null,"Read from your sheet"+(skipped?" ("+skipped+" row"+(skipped===1?"":"s")+" skipped: blank or no amount). ":". ")+"No AI was used.");
+}
+async function readSheetUrl(u){
+  const m=u.match(/\/spreadsheets\/d\/([\w-]+)/),g=u.match(/[#?&]gid=(\d+)/);
+  if(!m&&!/output=csv|\.csv/i.test(u))return fail("That doesn’t look like a Google Sheet link. Copy it from the Share button.");
+  const url=m&&!/\/pub/.test(u)?"https://docs.google.com/spreadsheets/d/"+m[1]+"/gviz/tq?tqx=out:csv"+(g?"&gid="+g[1]:""):u;
+  stageEl.replaceChildren(el("div",{className:"task"},el("h3",{textContent:"Reading your sheet"}),el("p",{textContent:"This takes a few seconds."})));
+  try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);readSheet(await r.text())}
+  catch(e){fail("I couldn’t open that sheet from the browser. Check it is shared as “Anyone with the link can view”, or download it (File, Download, CSV) and drop the file here instead.")}
+}
+function paneSheet(){
+  stageEl=el("div",{});
+  const draw=()=>{const v=stageEl;v.replaceChildren();
+    if(!uploadProject){v.append(lockedDrop());return}
+    const pj=projOf(uploadProject),cols=pj.kind==="fund"?"name and amount (optional: paid by)":"date and students (optional: volunteer, subject)";
+    const url=el("input",{className:"search wide",type:"url",placeholder:"Paste a Google Sheet link","aria-label":"Google Sheet link"});
+    const go1=el("button",{className:"primary",textContent:"Read the sheet"});go1.onclick=()=>{if(url.value.trim())readSheetUrl(url.value.trim())};
+    const file=el("input",{type:"file",accept:".csv,.tsv,text/csv",hidden:true});file.onchange=()=>{const f=file.files[0];if(f){const r=new FileReader();r.onload=()=>readSheet(String(r.result));r.readAsText(f)}};
+    const pick=el("button",{textContent:"Choose a .csv file"});pick.onclick=()=>file.click();
+    const sample=el("button",{textContent:"Try it with sample rows"});sample.onclick=()=>readSheet(pj.kind==="fund"?"Name,Amount,Paid by\nAsha,2000,\nRavi,5000,\nMeera,500,Ravi":"Date,Volunteer,Students\n05/12/2026,Sneha,23\n12/12/2026,Harika,28");
+    const ta=el("textarea",{placeholder:"or paste rows copied from your sheet, including the header row"});
+    const go2=el("button",{textContent:"Read these rows"});go2.onclick=()=>{if(ta.value.trim())readSheet(ta.value)};
+    v.append(el("div",{className:"drop"},el("h3",{textContent:"Add rows to "+pj.name,style:"font-size:23px"}),el("p",{className:"note",textContent:"We look for "+cols+". Header names can vary."}),url,el("div",{className:"row",style:"justify-content:center"},go1,pick,sample),file),ta,el("div",{className:"row"},go2),
+      el("p",{className:"note",textContent:"Nothing is saved until you confirm it. Rows you already have are flagged as duplicates."}));
+  };
+  const box=stageEl;draw();
+  return [projectPicker(1),el("h3",{textContent:"2. Add the sheet",style:"font-size:23px;margin-top:26px"}),box];
+}
+function fail(msg){const b=el("button",{textContent:"Go back"});b.onclick=()=>tab==="sheet"?drawTeam():drawDrop();stageEl.replaceChildren(el("div",{className:"task red"},el("h3",{textContent:"That didn’t go through"}),el("p",{textContent:msg}),el("div",{className:"row"},b)))}
 async function read(txt,isSample,pasted){
   let msgs=pasted?[{at:"2026-12-16T12:00",text:txt}]:parseChat(txt);
   if(!msgs.length)return fail("This doesn’t look like a WhatsApp export. Choose the .txt or .zip file WhatsApp gives you.");
@@ -1089,15 +1167,16 @@ ${clean}`,{signal:mine.signal});
   const items=(Array.isArray(res)?res:res.items||[]).filter(i=>i&&["donation","session","unsure"].includes(i.kind));
   review(items,clean,live,pasted?null:msgs.reduce((a,m)=>m.at>a?m.at:a,""));
 }
-function review(items,clean,live,upto){
+function review(items,clean,live,upto,note){
   const v=stageEl;v.replaceChildren();
-  if(!items.length)return fail("I couldn’t find any donations or classes in there. Nothing was saved.");
+  const pj=projOf(uploadProject),[scoped,dropped]=scopeItems(items);items=scoped;
+  if(!items.length)return fail("I couldn’t find anything for "+pj.name+" in there"+(dropped?" ("+dropped+" item"+(dropped===1?"":"s")+" belong to other projects)":"")+". Nothing was saved.");
   const unsure=items.filter(i=>i.kind==="unsure").length,n=items.length-unsure;
-  v.append(el("h3",{style:"font-size:25px;margin-bottom:14px",textContent:"I found "+n+(n===1?" thing":" things")+(unsure?", and I’m not sure about "+unsure:"")}));
+  v.append(el("h3",{style:"font-size:25px;margin-bottom:6px",textContent:"I found "+n+(n===1?" thing":" things")+" for "+pj.name+(unsure?", and I’m not sure about "+unsure:"")}),el("p",{className:"note",style:"margin:0 0 14px",textContent:dropped?"Left out "+dropped+" item"+(dropped===1?"":"s")+" that belong to other projects.":"Everything here belongs to "+pj.name+"."}));
   const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
   items.forEach(i=>{
     if(i.kind==="session")i.dup=S.sessions.some(x=>x.date===i.date&&x.type===i.type&&same(x.by,i.name));
-    else i.dup=S.donors.some(x=>x.name&&same(x.name,i.name)&&+x.amt===+i.amount);
+    else i.dup=(uploadProject==="computer"?S.donors:((S.gifts||{})[uploadProject]||[])).some(x=>x.name&&same(x.name,i.name)&&+x.amt===+i.amount);
     i.missing=i.kind==="session"?[!/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&"date",(i.kids==null||isNaN(+i.kids))&&"student count",!i.name&&"volunteer"].filter(Boolean):[!i.name&&"name",!(+i.amount>0)&&"amount"].filter(Boolean);
   });
   const list=el("div",{className:"stack"}),btn=el("button",{className:"primary",textContent:"Save these"});
@@ -1127,33 +1206,45 @@ function review(items,clean,live,upto){
     const dn=[],ss=[];
     items.forEach(i=>{
       if((i.kind==="donation"&&i.keep)||(i.kind==="unsure"&&i.answer)){
-        if(+i.amount>0)dn.push({name:String(i.name||"Unnamed"),amt:+i.amount,phone:false,paidBy:i.paidBy?String(i.paidBy):undefined});
+        if(+i.amount>0)dn.push({name:String(i.name||"Unnamed"),amt:+i.amount,phone:false,paidBy:i.paidBy?String(i.paidBy):undefined,project:uploadProject});
       }else if(i.kind==="session"&&i.keep&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)){
         ss.push({type:String(i.type),date:i.date,kids:+i.kids||0,by:String(i.name||"")});
       }
     });
     if(sb){
       btn.disabled=true;
-      const a=dn.length?await sb.from("donors").insert(dn.map(d=>({name:d.name,amt:d.amt,paid_by:d.paidBy||null}))):{};
+      const a=dn.length?await sb.from("donors").insert(dn.map(d=>({name:d.name,amt:d.amt,paid_by:d.paidBy||null,project:d.project}))):{};
       const b=ss.length?await sb.from("sessions").insert(ss.map(s=>({type:s.type,date:s.date,kids:s.kids,by_name:s.by}))):{};
       if(a.error||b.error){btn.disabled=false;return toast("Couldn’t save: "+(a.error||b.error).message)}
       if(upto)S.lastRead=upto;
       const keep={lastRead:S.lastRead,stage:S.stage,stamps:S.stamps,updated:S.updated,targets:S.targets,imports:S.imports};
       await load();Object.assign(S,keep);
-    }else{S.donors.push(...dn);S.sessions.push(...ss);if(upto)S.lastRead=upto}
+    }else{if(uploadProject==="computer")S.donors.push(...dn);else if(dn.length){S.gifts=S.gifts||{};S.gifts[uploadProject]=[...(S.gifts[uploadProject]||[]),...dn]}S.sessions.push(...ss);if(upto)S.lastRead=upto}
     (S.imports=S.imports||[]).unshift({at:new Date().toISOString(),donations:dn.length,classes:ss.length,skipped:items.length-dn.length-ss.length});S.imports=S.imports.slice(0,20);
-    tab="overview";refresh();toast("Saved. The public page has updated.");
+    tab="p-"+uploadProject;refresh();toast("Saved to "+pj.name+".");
   };
   sync();
   const back=el("button",{textContent:"Discard"});back.onclick=drawDrop;
   v.append(list,el("div",{className:"row"},btn,back),
-    el("p",{className:"note",textContent:live?"Read just now by Claude.":"This view has no live AI, so you’re seeing a saved reading of the sample chat."}),
-    el("details",{},el("summary",{textContent:"See exactly what the AI was given"}),el("pre",{textContent:clean})));
+    el("p",{className:"note",textContent:note||(live?"Read just now by Claude.":"This view has no live AI, so you’re seeing a saved reading of the sample chat.")}),
+    el("details",{},el("summary",{textContent:note?"See exactly what was read":"See exactly what the AI was given"}),el("pre",{textContent:clean})));
 }
 /* ---------- team workspace: side panel, insight pages, raw data ---------- */
-const NAV=[["Add data",[["whatsapp","Add from WhatsApp","Read gifts and classes from a chat"],["sources","Other sources","What else you could connect"]]],
-  ["Insights",[["overview","Overview","What needs you this week"],["funding","Funding","Gifts, risk and shortfall"],["classes","Classes","Delivery and who teaches"],["students","Students","Outcomes and who improved"],["people","Donors and volunteers","Contact and personal pages"],["targets","Targets","What you are aiming for"],["records","All records","Raw data and export"]]]];
-const HEAD={whatsapp:["Add from WhatsApp","Drop in a chat export. Claude reads it, you check every item, then it is saved."],sources:["Other sources","What you could connect next. The first two work today."],overview:["Overview","What needs you, the numbers that matter, and the data behind them."],funding:["Funding","Where the money came from, how fragile it is, and what to do next."],classes:["Classes","What was taught, who carried it, and where the gaps are."],students:["Students","What changed for students, and how we know. Sample data for now."],people:["Donors and volunteers","Who to thank, who to ask, and what each person receives."],targets:["Targets","Set what you are aiming for. The public page uses these."],records:["All records","Every donor and class, searchable and exportable."]};
+/* sample: a completed science-lab drive. Replace with real records. */
+const SCI={target:150000,gifts:[30000,25000,20000,15000,12000,10000,10000,8000,5000,5000,5000,5000],labs:[["High school A","Feb 2025"],["Girls’ high school B","Apr 2025"],["High school C","Jul 2025"]]};
+const PROJECTS=[
+  {id:"computer",kind:"fund",name:"Computer labs",owner:"Swathi",blurb:"Four computers, so remote classes stop being twenty children around one laptop."},
+  {id:"science",kind:"fund",name:"School science labs",owner:"Swathi",sample:true,blurb:"Microscopes, flasks and benches for government schools in Tirupati."},
+  {id:"spoken-english",kind:"class",name:"Spoken English",subject:"Spoken English",blurb:"Weekly conversation practice so students speak with confidence."},
+  {id:"career-counselling",kind:"class",name:"Career counselling",subject:"Career counselling",blurb:"Sessions with local professionals on what comes after school."},
+  {id:"first-aid",kind:"class",name:"First aid",subject:"First aid",blurb:"Basic first aid that every student can use."},
+  {id:"good-touch-bad-touch",kind:"class",name:"Good touch, bad touch",subject:"Good touch, bad touch",blurb:"Body safety for children, taught with care."}];
+const projSub=p=>{if(p.id==="computer")return Math.round(raised()/TARGET*100)+"% funded";if(p.id==="science")return "Completed (sample)";const t=T()[p.subject],n=S.sessions.filter(x=>x.type===p.subject&&x.date.startsWith("2026")).length;return n+" of "+t+" classes in 2026"};
+const navGroups=()=>[["Add data",[["whatsapp","Add from WhatsApp","Read gifts and classes from a chat"],["sheet","Google Sheet or CSV","Import rows from a sheet"],["sources","Other sources","What else you could connect"]]],
+  ["Fundraising projects",PROJECTS.filter(p=>p.kind==="fund").map(p=>["p-"+p.id,p.name,projSub(p)])],
+  ["Class projects",PROJECTS.filter(p=>p.kind==="class").map(p=>["p-"+p.id,p.name,projSub(p)])],
+  ["Insights across projects",[["overview","Overview","What needs you this week"],["funding","Funding","Gifts, risk and shortfall"],["classes","Classes","Delivery and who teaches"],["students","Students","Outcomes and who improved"],["people","Donors and volunteers","Contact and personal pages"],["targets","Targets","What you are aiming for"],["records","All records","Raw data and export"]]]];
+const HEAD={whatsapp:["Add from WhatsApp","Drop in a chat export. Claude reads it, you check every item, then it is saved."],sheet:["Google Sheet or CSV","Import rows from a sheet. Pick the project first, check the rows, then save."],sources:["Other sources","What you could connect next. The first two work today."],overview:["Overview","What needs you, the numbers that matter, and the data behind them."],funding:["Funding","Where the money came from, how fragile it is, and what to do next."],classes:["Classes","What was taught, who carried it, and where the gaps are."],students:["Students","What changed for students, and how we know. Sample data for now."],people:["Donors and volunteers","Who to thank, who to ask, and what each person receives."],targets:["Targets","Set what you are aiming for. The public page uses these."],records:["All records","Every donor and class, searchable and exportable."]};
 const setTab=id=>{if(ctl)ctl.abort();tab=id;drawTeam();scrollTo({top:0,behavior:"instant"})};
 const T=()=>(S.targets={...TARGET_DEFAULTS,...(S.targets||{})});
 const sOf=p=>p>=1?["Achieved","var(--good)"]:p>=.9?["On track","var(--good)"]:p>=.7?["Close","#a66b00"]:["Behind","var(--accent)"];
@@ -1226,6 +1317,12 @@ function pgOverview(){
       kc("Students who improved",pct+"%","goal "+M.goal+"% (sample)",{p:pct/M.goal,got:pct,goal:M.goal,fn:()=>setTab("students")}),
       kc("Donors we can reach",reach+"%","target "+tg.reach+"%",{p:reach/tg.reach,got:reach,goal:tg.reach,fn:()=>setTab("people")})),
     sect("What needs you this week","Suggestions from your own records. Check the data before you act.",paneWeek()[0]),
+    (()=>{const sci=SCI.gifts.reduce((a,b)=>a+b,0),rows=PROJECTS.map(pj=>{const b=el("button",{className:"lnk",textContent:pj.name});b.onclick=()=>setTab("p-"+pj.id);
+      if(pj.id==="computer")return [b,"Fundraising",S.stage>=3?"Completed":"Active",inr(r)+" of "+inr(TARGET),"—",stat(r/TARGET)];
+      if(pj.id==="science")return [b,"Fundraising","Completed (sample)",inr(sci)+" of "+inr(SCI.target),SCI.labs[SCI.labs.length-1][1],stat(sci/SCI.target)];
+      const all=S.sessions.filter(x=>x.type===pj.subject),y=all.filter(x=>x.date.startsWith("2026")),l=all.map(x=>x.date).sort().pop();
+      return [b,"Classes","Active",y.length+" of "+tg[pj.subject]+" classes in 2026",l?day(l):"—",stat(y.length/tg[pj.subject])]});
+      return rawTable("Projects at a glance",["Project","Type","Status","Progress","Last activity","On target?"],rows,"projects.csv")})(),
     rawTable("Overall data",["Measure","Now","Target","Period","Source","Status"],R.map(([a,b,c,d,e,p])=>[a,b,c,d,e,p==null?"—":stat(p)]),"overall.csv")];
 }
 function pgFunding(){
@@ -1283,12 +1380,61 @@ function pgPeople(){
     sect("What people receive","A WhatsApp message with a link to their own page. No app, no sign-up.",paneReceive()[0]),
     rawTable("Raw data: donors and volunteers",["Name","Role","Contribution","We have a number","Personal page"],rows,"people.csv")];
 }
+function projHead(p,status){
+  const d=el("div",{className:"phead"},el("span",{className:"chip",textContent:p.kind==="fund"?"Fundraising project":"Class project"}),el("span",{className:"chip",textContent:status}),el("span",{className:"chip",textContent:"Owner: "+p.owner}));
+  if(p.sample&&!(((S.gifts||{}).science||[]).length))d.append(el("span",{className:"chip sample",textContent:"Sample data"}));return d}
+function labSteps(){
+  const full=raised()>=TARGET,st=[[full,"Money raised",""],...STAGES.map((x,i)=>[S.stage>i,x.next,S.stamps[i]?day(S.stamps[i]):""])],now=st.findIndex(x=>!x[0]);
+  return el("ol",{className:"steps wide"},...st.map(([d,t,w],i)=>el("li",{className:d?"done":i===now?"now":"",title:w},el("i"),el("span",{textContent:t+(w?" ("+w+")":"")}))))}
+function pgProject(p){
+  if(p.id==="computer"){const f=pgFunding();f.splice(3,0,sect("What the money turns into","Marked only after each step has really happened.",labSteps()));
+    return [projHead(p,S.stage>=3?"Completed":"Active"),...f]}
+  if(p.id==="science")return pgScience(p);
+  return pgClassProject(p);
+}
+function pgScience(p){
+  const real=((S.gifts||{}).science||[]).map(x=>x.amt),g=real.length?real:SCI.gifts,tot=g.reduce((a,b)=>a+b,0),srt=[...g].sort((a,b)=>a-b),med=srt[Math.floor(srt.length/2)],big=g.filter(x=>x>=10000).length;
+  let c=0;const run=g.map((x,i)=>[String(i+1),c+=x,"var(--accent)"]);
+  return [projHead(p,"Completed"),el("p",{className:"banner",textContent:"Sample data. These figures are placeholders until the real science-lab drive records are imported."}),
+    kgrid(kc("Raised",inr(tot),"of "+inr(SCI.target),{p:tot/SCI.target,got:tot,goal:SCI.target}),kc("Labs established",String(SCI.labs.length),"in "+SCI.labs.length+" schools",{}),kc("Gifts",String(g.length),"typical gift "+inr(med),{}),kc("Gifts of ₹10,000 or more",String(big),"carried "+Math.round(g.filter(x=>x>=10000).reduce((a,b)=>a+b,0)/tot*100)+"% of the drive",{})),
+    sect("What to do next","Suggestions from the records.",el("div",{className:"stack"},
+      task("green","Use this drive as proof","It reached its target and three labs now stand. Lead the computer-lab appeal with this result.","Hi all! Our science-lab drive finished fully funded: three labs now stand in Tirupati’s government schools. The computer lab is next, and you made the last one possible 🙏"),
+      task("","Ask last drive’s larger donors first",big+" gifts of ₹10,000 or more carried most of this drive. A personal note to them is the best first ask for the computer lab.",null))),
+    el("div",{className:"two"},sect("How the money built up","Running total after each gift.",colChart(run,inr)),sect("Labs established","Where each lab was set up.",el("div",{className:"stack"},...SCI.labs.map(([n,w])=>el("div",{className:"task green"},el("h3",{textContent:n}),el("p",{textContent:"Lab set up, "+w}))))))
+    ,rawTable("Raw data: gifts",["#","Gave"],g.map((x,i)=>[String(i+1),inr(x)]),"science-gifts.csv"),
+    rawTable("Raw data: labs",["School","Set up"],SCI.labs.map(x=>[x[0],x[1]]),"science-labs.csv")];
+}
+function pgClassProject(p){
+  const t=p.subject,tg=T(),all=S.sessions.filter(x=>x.type===t),yr=all.filter(x=>x.date.startsWith("2026")),goal=tg[t],p0=goal?yr.length/goal:0;
+  const sts=seats(all),size=all.length?Math.round(sts/all.length):0,vols={};all.forEach(x=>vols[x.by]=(vols[x.by]||0)+1);
+  const vlist=Object.entries(vols).sort((a,b)=>b[1]-a[1]),lastD=all.map(x=>x.date).sort().pop(),wk=lastD?weeksSince(lastD):0;
+  p.owner=vlist[0]?vlist[0][0]:"unassigned";
+  const keys=[...new Set(S.sessions.map(x=>x.date.slice(0,7)))].sort(),first=keys[0]||"2025-08",ms=[];for(let y=+first.slice(0,4),m=+first.slice(5);y<2026||m<=11;m++){if(m>12){m=1;y++}ms.push(y+"-"+String(m).padStart(2,"0"))}
+  const sg=[];
+  if(p0<.7)sg.push(task("red",t+" is at "+yr.length+" of "+goal+" classes","That is "+Math.round(p0*100)+"% of the 2026 target. Plan the remaining sessions now, with a named volunteer for each.",null,(()=>{const b=el("button",{textContent:"See the classes"});b.onclick=()=>drillClasses(yr,t+", 2026");return b})()));
+  if(lastD&&wk>=4)sg.push(task("","No class in "+wk+" weeks","The last one was on "+day(lastD)+".","Hi team! We haven’t done a "+t.toLowerCase()+" session since "+day(lastD)+". Is anyone free to take one in the next two weeks?"));
+  if(vlist[0]&&vlist.length&&vlist[0][1]/all.length>=.6)sg.push(task("red",vlist[0][0]+" has taught "+Math.round(vlist[0][1]/all.length*100)+"% of these classes","Pair a second volunteer with "+vlist[0][0]+" for the next two sessions so this project doesn’t depend on one person.","Hi "+vlist[0][0]+"! Could we pair a second volunteer with you for the next two "+t.toLowerCase()+" classes?"));
+  const M=MOCK,tested=M.schools.reduce((a,x)=>a+x[2],0),pct=Math.round(M.schools.reduce((a,x)=>a+x[1]*x[2],0)/tested);
+  const NEXT={"Career counselling":["Ask Class 10 students three months after a session what, if anything, they did differently.","Hi Harika! Could we message last term’s Class 10 students three months on and ask: did the career session change anything you did?"],
+    "First aid":["Run the same 5-question first-aid quiz at the start and end of the session, and record how many students answer correctly.","Hi Vamsi! Could we try a 5-question first-aid quiz at the start and end of the next session?"],
+    "Good touch, bad touch":["Use a teacher-observed checklist (do students know who to tell?). Do not ask children about personal experiences.","Hi Bhavana! Could we agree a short teacher-observed checklist for the next session? It should never ask children about personal experiences."]};
+  if(t!=="Spoken English"&&NEXT[t])sg.push(task("","This project has no outcome measure yet",NEXT[t][0],NEXT[t][1]));
+  if(!sg.length)sg.push(task("green","Nothing urgent on "+t.toLowerCase(),"On target, recently taught, and not dependent on one volunteer.",null));
+  const outcome=t==="Spoken English"?el("div",{className:"or on"},el("i"),el("div",{},el("b",{textContent:"Measured: "+pct+"% of students improved"}),el("span",{textContent:"Short speaking check at the start and end of each term (sample data)"}),el("em",{textContent:"See the Students page for the chart and the raw results."}))):el("div",{className:"or"},el("i"),el("div",{},el("b",{textContent:"Not measured yet"}),el("span",{textContent:"We count classes and seats, not change"}),el("em",{textContent:"Next step: "+(NEXT[t]?NEXT[t][0]:"")})));
+  return [projHead(p,"Active"),
+    kgrid(kc("Classes in 2026",yr.length+" of "+goal,"target for this project",{p:p0,got:yr.length,goal,fn:()=>drillClasses(yr,t+", 2026")}),kc("Students per class",String(size),"target "+tg.size,{p:size/tg.size,got:size,goal:tg.size}),kc("Seats filled",sts.toLocaleString("en-IN"),all.length+" classes, all time",{}),kc("Volunteers",String(vlist.length),vlist.map(v=>v[0]).join(", "),{}),kc("Last class",lastD?day(lastD):"—",lastD?wk+" weeks ago":"",{word:wk>=4?"Gap":"Recent",color:wk>=4?"var(--accent)":"var(--good)"})),
+    sect("What to do next","Suggestions from this project’s records.",el("div",{className:"stack"},...sg)),
+    el("div",{className:"two"},sect("Classes per month","Each bar is the number of "+t.toLowerCase()+" classes that month.",colChart(ms.map(x=>[new Date(x+"-15").toLocaleDateString("en-GB",{month:"short"}),all.filter(s=>s.date.startsWith(x)).length]))),sect("Who teaches it","Classes per volunteer, all time.",bars(vlist))),
+    sect("What changed for students","Output counts are above. Outcomes need a measure.",el("div",{className:"oc one"},outcome)),
+    rawTable("Raw data: every "+t.toLowerCase()+" class",["Date","Volunteer","Students"],[...all].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>[x.date,x.by,String(x.kids)]),slug(t)+".csv")];
+}
 const PAGES={whatsapp:()=>{const a=paneWhatsApp();return S.imports&&S.imports.length?[...a,rawTable("Import history",["When","Gifts added","Classes added","Left out"],S.imports.map(x=>[new Date(x.at).toLocaleString("en-IN"),String(x.donations),String(x.classes),String(x.skipped)]),"imports.csv")]:a},
-  sources:paneSources,overview:pgOverview,funding:pgFunding,classes:pgClasses,students:pgStudents,people:pgPeople,targets:paneTargets,records:paneRecords};
+  sheet:paneSheet,sources:paneSources,overview:pgOverview,funding:pgFunding,classes:pgClasses,students:pgStudents,people:pgPeople,targets:paneTargets,records:paneRecords};
 function drawTeam(){
-  $("#tside").replaceChildren(...NAV.flatMap(([g,items])=>[el("h4",{textContent:g}),...items.map(([id,l,sub])=>{const b=el("button",{className:id===tab?"on":"","aria-current":id===tab?"page":null},el("span",{textContent:l}),el("small",{textContent:sub}));b.onclick=()=>setTab(id);return b})]));
-  $("#tt").textContent=HEAD[tab][0];$("#ts").textContent=HEAD[tab][1];
-  $("#pane").replaceChildren(...PAGES[tab]());
+  $("#tside").replaceChildren(...navGroups().flatMap(([g,items])=>[el("h4",{textContent:g}),...items.map(([id,l,sub])=>{const b=el("button",{className:id===tab?"on":"","aria-current":id===tab?"page":null},el("span",{textContent:l}),el("small",{textContent:sub}));b.onclick=()=>setTab(id);return b})]));
+  const pj=tab.startsWith("p-")?PROJECTS.find(x=>"p-"+x.id===tab):null;
+  $("#tt").textContent=pj?pj.name:HEAD[tab][0];$("#ts").textContent=pj?pj.blurb:HEAD[tab][1];
+  $("#pane").replaceChildren(...(pj?pgProject(pj):PAGES[tab]()));
 }
 const go=id=>document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 function drawThread(){

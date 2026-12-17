@@ -10,6 +10,7 @@ create table donors (
   amt numeric not null check (amt > 0),
   phone boolean not null default false,
   paid_by text,
+  project text not null default 'computer',
   token text not null unique default encode(gen_random_bytes(12), 'hex'),
   created_at timestamptz not null default now()
 );
@@ -73,7 +74,7 @@ create trigger sessions_sync_volunteer after insert on sessions
 create or replace function public_snapshot() returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'donors',   coalesce((select jsonb_agg(jsonb_build_object('amt', amt) order by id) from donors), '[]'),
+    'donors',   coalesce((select jsonb_agg(jsonb_build_object('amt', amt) order by id) from donors where project = 'computer'), '[]'),
     'sessions', coalesce((select jsonb_agg(jsonb_build_object('type', type, 'date', date, 'kids', kids, 'by', by_name) order by date) from sessions), '[]'),
     'stage',    (select stage  from settings where id = 1),
     'stamps',   (select stamps from settings where id = 1),
@@ -86,7 +87,7 @@ create or replace function donor_page(p_token text) returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'name', d.name, 'amt', d.amt, 'paidBy', d.paid_by,
-    'start', coalesce((select sum(amt) from donors o where o.id < d.id), 0)
+    'start', coalesce((select sum(amt) from donors o where o.id < d.id and o.project = d.project), 0)
   )
   from donors d where d.token = p_token;
 $$;

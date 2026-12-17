@@ -336,15 +336,17 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .ba figcaption b{display:block;font:700 16px var(--display);color:var(--accent)}
 .ba .after figcaption b{color:var(--good)}
 .ba .kids{margin-top:0}
-.act:not(.seen) .ba .after .group{opacity:0}
-.act.seen .ba .after .group{animation:vin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + var(--g,0)*.25s)}
+#storydlg[open] .ba .after .group{animation:vin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.6s + var(--g,0)*.25s)}
+#storydlg .go{margin-top:16px}
+#storydlg .go button{border:0;background:var(--night);color:#fff;border-radius:99px;padding:12px 26px;font:700 16px var(--body);cursor:pointer}
+#storydlg .go button:hover,#storydlg .go button:focus-visible{background:var(--accent)}
 .ba .after .group:nth-child(2){--g:1}.ba .after .group:nth-child(3){--g:2}.ba .after .group:nth-child(4){--g:3}
 .mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2px}
 .m4{position:relative;aspect-ratio:16/10;border:3px solid #fff;border-radius:7px;background:#3d41a8;overflow:hidden}
 .m4 s{position:absolute;left:0;right:0;bottom:0;background:var(--sun)}
-#drivedlg{width:min(820px,calc(100vw - 24px));max-height:92vh;overflow:auto}
-#drivedlg[open]{animation:vin .35s cubic-bezier(.2,.8,.2,1)}
-#drivedlg .dlgbox{padding:24px 28px}
+#drivedlg,#storydlg{width:min(820px,calc(100vw - 24px));max-height:92vh;overflow:auto}
+#drivedlg[open],#storydlg[open]{animation:vin .35s cubic-bezier(.2,.8,.2,1)}
+#drivedlg .dlgbox,#storydlg .dlgbox{padding:24px 28px}
 #drivedlg .drive{background:none;padding:0;border-radius:0}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .dh h3{margin:0}
@@ -391,6 +393,9 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 .learn{margin-top:14px;padding:12px 16px;border-left:4px solid var(--sun);background:var(--card);border-radius:0 12px 12px 0;font-size:15px}
 .ask{margin-top:16px;background:var(--night);color:#fff;border-radius:22px;padding:20px 24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .ask p{font-size:17px;color:var(--nightmuted);max-width:56ch}.ask b{font:700 22px var(--display);color:#fff;display:block}
+.ask .btns{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:260px}
+.ask .alt{background:transparent!important;color:#fff!important;border:2px solid rgb(255 255 255 / .65)!important;padding:11px 24px!important;font-size:15px!important;animation:none!important}
+.ask .alt:hover,.ask .alt:focus-visible{background:#fff!important;color:var(--night)!important}
 .ask button{border:0;background:var(--sun);color:var(--night);border-radius:99px;padding:15px 28px;font:700 17px var(--body);cursor:pointer;animation:ring 2.6s ease-out infinite}
 .ask .mini4{max-width:240px;margin-top:12px}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,194,14,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,194,14,0)}}
@@ -444,7 +449,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
   .act{grid-template-columns:36px 1fr;gap:0 12px}.n{width:36px;height:36px;font-size:16px}.rail::before{left:16px;top:38px}
   .ticks span{font-size:11px}.chart{padding:14px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.act .g,.act .month s{visibility:visible!important}.ba .after .group{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.act .g,.act .month s{visibility:visible!important}}
 </style>
 </head>
 <body>
@@ -474,16 +479,17 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
       <div class="body">
         <h2>What we’ve built.</h2>
         <div class="built" id="builtnums"></div>
-        <div class="story" id="prob">
-          <h3>Why a computer lab is next</h3>
+        <div class="ask" id="ask"></div>
+        <dialog id="storydlg" aria-label="Why a computer lab is next"><div class="dlgbox">
+          <header class="dh"><h3>Why a computer lab is next</h3><button id="hidestory" aria-label="Close">Close</button></header>
           <p class="big2">Twenty children. One laptop. A very noisy room.</p>
           <div class="ba">
             <figure class="before"><figcaption><b>Today</b>Six can see the screen. The other fourteen are listening to the back of someone’s head.</figcaption><div class="kids" id="kidsA"></div></figure>
             <figure class="after"><figcaption><b>With the lab</b>Five to a screen. Everyone can see, and most can take a turn at the keyboard.</figcaption><div class="kids" id="kidsB"></div></figure>
           </div>
           <p class="hint">An illustration. We didn’t measure this.</p>
-        </div>
-        <div class="ask" id="ask"></div>
+          <p class="go"><button id="storygo">Help fill a computer</button></p>
+        </div></dialog>
         <dialog id="drivedlg" aria-label="The computer lab drive"><div class="dlgbox">
           <div class="drive" id="drive">
             <header class="dh"><h3>The computer lab drive</h3><button id="hidedrive" aria-label="Close">Close</button></header>
@@ -1144,9 +1150,10 @@ $("#drivedlg").addEventListener("click",e=>{if(e.target===e.currentTarget)e.curr
 function drawAsk(){
   const r=raised(),left=Math.max(0,TARGET-r);
   const mini=el("div",{className:"mini4","aria-hidden":"true"},...[0,1,2,3].map(k=>{const f=Math.min(1,Math.max(0,(r-k*PC)/PC));return el("div",{className:"m4"},el("s",{style:"height:"+f*100+"%"}))}));
-  const btn=el("button",{textContent:left?"See how a gift fills a computer":"See the lab steps"});btn.onclick=()=>openDrive(left>0);
+  const why=el("button",{className:"why",textContent:"See the noisy classroom"});why.onclick=()=>$("#storydlg").showModal();
+  const gift=el("button",{className:"alt",textContent:left?"See how a gift fills a computer":"See the lab steps"});gift.onclick=()=>openDrive(left>0);
   $("#ask").replaceChildren(el("div",{},el("b",{textContent:left?inr(left)+" more finishes the lab.":"The lab is fully funded."}),
-    el("p",{textContent:left?"Four computers means five students to a screen instead of twenty around one laptop.":"Next: computers ordered, delivered, then the first class."}),mini),btn);
+    el("p",{textContent:left?"Four computers means five students to a screen instead of twenty around one laptop.":"Next: computers ordered, delivered, then the first class."}),mini),el("div",{className:"btns"},why,gift));
 }
 function drawActs(){
   drawBuilt();drawDrive();drawAsk();
@@ -1222,7 +1229,10 @@ function drawTargets(){
 }
 $("#seegifts").onclick=drillMoney;
 $("#trygift").onclick=e=>{const o=$("#giftbox").classList.toggle("open");e.target.setAttribute("aria-expanded",o);e.target.textContent=o?"Hide the gift preview":"Try a gift";if(!o){giftV=0;$("#gift").value=0;drawDrive()}};
-$("#seekids").onclick=()=>$("#prob").scrollIntoView({behavior:"smooth"});
+$("#seekids").onclick=()=>$("#storydlg").showModal();
+$("#hidestory").onclick=()=>$("#storydlg").close();
+$("#storydlg").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$("#storygo").onclick=()=>{$("#storydlg").close();openDrive(raised()<TARGET)};
 function countUp(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   document.querySelectorAll(".thread b").forEach(b=>{const t=b.textContent,m=t.match(/[\d,]+/);if(!m)return;

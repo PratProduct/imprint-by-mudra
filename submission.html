@@ -17,6 +17,7 @@ p,li{color:#33365f}
 .sub{color:var(--muted);margin:6px 0 24px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
 .links a{display:inline-block;padding:10px 16px;border-radius:99px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+a{color:var(--ink)}
 .links a.main{background:var(--gold);border-color:var(--gold)}
 .note{background:var(--paper2);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--muted)}
 ul{padding-left:20px}
@@ -30,12 +31,12 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 <p class="sub">Submission note for the AI Changemaker programme, Round 2 (Option 1: programme dashboard and impact reporting)</p>
 
 <div class="links">
-  <a class="main" href="./">Open the live site</a>
+  <a class="main" href="./">Open the prototype</a>
   <a href="DRIVE_LINK_PART_1">Recording, part 1</a>
   <a href="DRIVE_LINK_PART_2">Recording, part 2</a>
   <a href="DRIVE_LINK_PART_3">Recording, part 3</a>
 </div>
-<p class="note">The AI features need Claude, so they run only in the recordings. On this site, the sample-chat button shows the flow. All data is made up, and the speaking-check results are labelled as sample.</p>
+<p class="note">The AI features need Claude, so they run only in the recordings. On the live site, the "Try it with a sample chat" button walks through the upload flow with built-in sample results. The AI reading real chats runs only in the recordings. All data is made up, and the speaking-check figures are labelled as sample.</p>
 
 <h2>The problem</h2>
 <p>Every project at Mudra has a WhatsApp group. A volunteer finishes a class and posts "22 kids came." A well-wisher sends ₹5,000 and posts the UPI reference. At the end of the month, someone copies those messages into a Google Sheet and tries to turn them into something a funder can read. Funders hear about the work through occasional, impersonal updates. This is a small, volunteer-run initiative in government schools in Tirupati, with no registered entity and no data team. The problem was never a lack of data. It was that the data lived in the wrong place.</p>
@@ -43,9 +44,9 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}
 <h2>The approach</h2>
 <p>Instead of inventing an NGO, the prototype starts from this real one. It meets three people.</p>
 <ul>
-  <li><b>The well-wisher</b> opens The Story. It shows what was built, what is run and what has changed, and every number drills down to where it came from.</li>
-  <li><b>The programme lead</b> opens the Workspace. Each project shows targets against achievements. The AI turns the gaps into actions: Spoken English is at 8 of 24 classes, and one volunteer has taught every session, so more volunteers are needed. It can also draft a personal thank-you to a donor, saying how much of a computer their gift covered.</li>
-  <li><b>The volunteer</b> never opens a spreadsheet. A WhatsApp export goes into Chat Reader, and the AI reads it. In the demo, one upload moved computer lab funding from 29% to 68%.</li>
+  <li><b>The well-wisher</b> opens <a href="./">The Story</a>. It shows what was built, what is run and what has changed, and every number drills down to where it came from.</li>
+  <li><b>The programme lead</b> opens the <a href="./#workspace">Workspace</a>. Each project shows targets against achievements. The AI turns the gaps into actions: Spoken English is at 8 of 24 classes, and one volunteer has taught every session, so more volunteers are needed. It can also draft a personal thank-you to a donor, saying how much of a computer their gift covered (<a href="./#for-ananya">see an example</a>).</li>
+  <li><b>The volunteer</b> never opens a spreadsheet. A WhatsApp export goes into <a href="./#chat-reader">Chat Reader</a>, and the AI reads it. In the demo, one upload moved computer lab funding from 29% to 68%.</li>
 </ul>
 
 <h2>Decisions and assumptions</h2>

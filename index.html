@@ -898,6 +898,9 @@ function phone(kind,name){
     el("p",{className:"note",style:"text-align:center",textContent:"No app, no sign-up. They tap the link and it’s theirs."}));
 }
 async function route(){
+  /* deep links for the submission page */
+  if(location.hash==="#workspace"){tab="overview";openTeam();return}
+  if(location.hash==="#chat-reader"){tab="whatsapp";openTeam();return}
   const m=location.hash.match(/^#(for|thanks)-(.+)$/);if(!m)return;
   if(sb){
     const {data}=await sb.rpc(m[1]==="for"?"donor_page":"volunteer_page",{p_token:m[2]});

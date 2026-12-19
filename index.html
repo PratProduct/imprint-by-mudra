@@ -29,6 +29,7 @@ button:disabled{opacity:.4;cursor:default}
 .top{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#d7263d,#f7941d,#ffc20e,#39a845,#1ba3dd,#2e3192,#8e3a9d) 1}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:70px}
 .brand{display:flex;align-items:center;gap:10px;font:600 21px var(--display)}
+#mudratap{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;font-size:12px;opacity:.7}
 #egg{padding:0;border:0;min-height:0;border-radius:50%;width:54px;height:54px;background:#fff;overflow:hidden;box-shadow:0 0 0 2px var(--line);transition:transform .2s;cursor:default;-webkit-tap-highlight-color:transparent}
 #egg img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12)}
 .links{display:flex;gap:18px;align-items:center}
@@ -538,7 +539,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
 <div class="top"><div class="in">
   <div class="brand"><button id="egg" aria-label="Mudra logo"><img src="data:image/jpeg;base64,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" alt=""></button><span>imprint <small style="font-size:.7em;font-weight:600;opacity:.7">by mudra</small></span></div>
   <div class="links" id="links">
-    <a href="#built">Build</a><a href="#taught">Classes</a><a href="#changed">Impact</a><a id="teamlink" href="#team" role="button">Team</a>
+    <a href="#built">What we built</a><a href="#taught">What we run</a><a href="#changed">Our impact</a>
     <a class="btn" style="color:var(--ink)" href="https://www.instagram.com/mudra_ap/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <button id="exit" hidden>Back to public site</button>
@@ -635,7 +636,7 @@ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06
       </details>
     </div>
   </div></main>
-  <footer>Prototype. Numbers, people and messages are sample data. Locations outside Tirupati are imagined.<br><button id="reset">Start the demo again</button> <button id="teamfoot">Team sign-in</button></footer>
+  <footer>Prototype. Numbers, people and messages are sample data. Locations outside Tirupati are imagined.<br><button id="reset">Start the demo again</button><br><span id="mudratap">Imprint, by Mudra</span></footer>
 </div>
 
 <div id="team" hidden><div class="tshell">
@@ -669,10 +670,11 @@ function seedSessions(){
     let t=cyc[n%6]; if(m==="2026-11"&&t==="First aid")t="Spoken English"; if(m==="2026-10"&&k===3)t="First aid";
     out.push({type:t,date:m+"-"+String([6,13,20,28][k]).padStart(2,"0"),kids:18+(n*7)%15,by:who[t]});n++;
   }
-  return out.map(s=>s.type==="First aid"&&s.date>"2026-10-28"?{...s,type:"Spoken English",by:"Sneha"}:s);
+  let se=0;/* demo baseline: thin out 2026 Spoken English so an upload visibly moves it */
+  return out.map(s=>s.type==="First aid"&&s.date>"2026-10-28"?{...s,type:"Spoken English",by:"Sneha"}:s).filter(s=>!(s.type==="Spoken English"&&s.date.startsWith("2026")&&se++%2===1));
 }
 const fresh=()=>({
-  donors:[["Ananya",18000,1],["Kiran",5000,1],["Meghana",1000,1],["Suresh",5000,1],["Divya",20000,0],["Imran",2000,1],["Pooja",3000,1],["Naveen",1000,1],["Ritu",500,0],["Gautam",3000,1]].map(([name,amt,p])=>({name,amt,phone:!!p})),
+  donors:[["Ananya",5000,1],["Kiran",3000,1],["Meghana",1000,1],["Suresh",2000,1],["Divya",5000,0],["Imran",1000,1],["Pooja",2000,1],["Naveen",500,1],["Ritu",500,0],["Gautam",1000,1]].map(([name,amt,p])=>({name,amt,phone:!!p})),
   sessions:seedSessions(),stage:0,stamps:{},lastRead:"2026-11-30T23:59",updated:false
 });
 const STAGES=[{next:"Computers ordered",btn:"We’ve placed the order"},{next:"Computers delivered",btn:"They’ve arrived"},{next:"Lab set up",btn:"The lab is set up"},{next:"First class taught in the lab",btn:"We taught the first class"}];
@@ -681,7 +683,7 @@ const CFG={url:"",anon:""};
 const sb=(CFG.url&&CFG.anon&&window.supabase)?supabase.createClient(CFG.url,CFG.anon):null;
 let team=false;
 let S;
-if(!sb){try{S=JSON.parse(localStorage.getItem("mudra-v2"))}catch(e){}if(!S||!S.donors)S=fresh()}
+if(!sb){try{S=JSON.parse(localStorage.getItem("mudra-v3"))}catch(e){}if(!S||!S.donors)S=fresh()}
 else S={donors:[],sessions:[],stage:0,stamps:{},lastRead:"",updated:false};
 const rowD=r=>({id:r.id,name:r.name,amt:+r.amt,phone:r.phone,paidBy:r.paid_by||undefined,token:r.token,project:r.project||"computer"});
 const rowS=r=>({id:r.id,type:r.type,date:r.date,kids:r.kids,by:r.by_name});
@@ -699,7 +701,7 @@ async function load(){
 }
 let saveT;
 const save=()=>{
-  if(!sb){try{localStorage.setItem("mudra-v2",JSON.stringify(S))}catch(e){}return}
+  if(!sb){try{localStorage.setItem("mudra-v3",JSON.stringify(S))}catch(e){}return}
   if(!team)return;
   clearTimeout(saveT);saveT=setTimeout(async()=>{
     const {error}=await sb.from("settings").update({stage:S.stage,stamps:S.stamps,last_read:S.lastRead||"",updated:!!S.updated,targets:S.targets||{},imports:S.imports||[]}).eq("id",1);
@@ -1013,6 +1015,13 @@ if(sb){sampleFn={json:async(prompt,{signal}={})=>{
   if(error)throw error;return data}}}
 else(async()=>{try{if(window.claude&&claude.use)sampleFn=await claude.use("sample")}catch(e){}})();
 const LINE=/^\[?(\d{1,2})\/(\d{1,2})\/(\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp]\.?[Mm]\.?)?\]?\s*(?:-\s*)?(.*)$/;
+/* "already read" marker, kept per project so one chat can feed several projects */
+const readMap=()=>{try{const o=JSON.parse(S.lastRead);if(o&&typeof o==="object")return o}catch(e){}return S.lastRead?{computer:S.lastRead}:{}};
+/* a message counts as read if it was saved before (matched by its own time+text), so a different chat with older dates is never skipped */
+const msgKey=m=>{let h=0;const t=m.at+"|"+m.text;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)};
+const readState=id=>{const v=readMap()[id];return v&&typeof v==="object"?v:{w:v||"",k:[]}};
+const isRead=(id,m)=>{const v=readState(id);return v.k.includes(msgKey(m))};
+const setMark=(id,keys)=>{const v=readState(id);S.lastRead=JSON.stringify({...readMap(),[id]:{w:v.w,k:[...new Set([...v.k,...keys])]}})};
 function parseChat(txt){
   const out=[];
   for(const raw of txt.replace(/[‎‏]/g,"").replace(/[  ]/g," ").split(/\r?\n/)){
@@ -1081,7 +1090,7 @@ function drawDrop(){
   const v=stageEl;v.replaceChildren();
   if(!uploadProject){v.append(lockedDrop());return}
   const file=el("input",{type:"file",accept:".txt,.zip,text/plain,application/zip",hidden:true,id:"file"});
-  file.onchange=()=>{if(file.files[0])readFile(file.files[0])};
+  file.onchange=()=>{const f=file.files[0];file.value="";if(f)readFile(f)};
   const pick=el("button",{textContent:"Choose the .txt or .zip"});pick.onclick=()=>file.click();
   const demo=el("button",{className:"primary",textContent:"Try it with a sample chat"});demo.onclick=()=>read(SAMPLE_CHAT,true);
   const drop=el("div",{className:"drop"},el("h3",{textContent:"Drop your exported WhatsApp chat here",style:"font-size:23px"}),el("p",{className:"note",textContent:"Adding to: "+projOf(uploadProject).name}),el("div",{className:"row",style:"justify-content:center"},demo,pick),file);
@@ -1143,13 +1152,13 @@ function paneSheet(){
   const box=stageEl;draw();
   return [projectPicker(1),el("h3",{textContent:"2. Add the sheet",style:"font-size:23px;margin-top:26px"}),box];
 }
-function fail(msg){const b=el("button",{textContent:"Go back"});b.onclick=()=>tab==="sheet"?drawTeam():drawDrop();stageEl.replaceChildren(el("div",{className:"task red"},el("h3",{textContent:"That didn’t go through"}),el("p",{textContent:msg}),el("div",{className:"row"},b)))}
-async function read(txt,isSample,pasted){
+function fail(msg,again){const b=el("button",{textContent:"Go back"});b.onclick=()=>tab==="sheet"?drawTeam():drawDrop();stageEl.replaceChildren(el("div",{className:"task red"},el("h3",{textContent:"That didn’t go through"}),el("p",{textContent:msg}),el("div",{className:"row"},b,again||null)))}
+async function read(txt,isSample,pasted,force){
   let msgs=pasted?[{at:"2026-12-16T12:00",text:txt}]:parseChat(txt);
   if(!msgs.length)return fail("This doesn’t look like a WhatsApp export. Choose the .txt or .zip file WhatsApp gives you.");
   const total=msgs.length;
-  if(!pasted)msgs=msgs.filter(m=>m.at>S.lastRead);
-  if(!msgs.length)return fail("You’ve already added everything in this chat. Nothing was counted twice.");
+  if(!pasted&&!force)msgs=msgs.filter(m=>!isRead(uploadProject,m));
+  if(!msgs.length){const a=el("button",{textContent:"Read it again anyway"});a.onclick=()=>read(txt,isSample,pasted,true);return fail("You’ve already added everything in this chat. Nothing was counted twice.",a)}
   const clean=msgs.map(m=>m.at+"  "+hide(m.text)).join("\n");
   if(clean.length>60000)return fail("That’s a lot of chat for this prototype. Try an export with a few weeks of messages.");
   ctl=new AbortController();const mine=ctl;
@@ -1175,12 +1184,13 @@ ${clean}`,{signal:mine.signal});
   if(!res){await new Promise(r=>setTimeout(r,1400));res=JSON.parse(JSON.stringify(SAMPLE_READ))}
   if(mine.signal.aborted)return;
   const items=(Array.isArray(res)?res:res.items||[]).filter(i=>i&&["donation","session","unsure"].includes(i.kind));
-  review(items,clean,live,pasted?null:msgs.reduce((a,m)=>m.at>a?m.at:a,""));
+  window.__dbg={sent:msgs.length,raw:res,kept:items.length};
+  review(items,clean,live,pasted?null:msgs.map(msgKey));
 }
 function review(items,clean,live,upto,note){
   const v=stageEl;v.replaceChildren();
   const pj=projOf(uploadProject),[scoped,dropped]=scopeItems(items);items=scoped;
-  if(!items.length)return fail("I couldn’t find anything for "+pj.name+" in there"+(dropped?" ("+dropped+" item"+(dropped===1?"":"s")+" belong to other projects)":"")+". Nothing was saved.");
+  if(!items.length)return fail("I couldn’t find anything for "+pj.name+" in there"+(dropped?" ("+dropped+" item"+(dropped===1?"":"s")+" belong to other projects)":"")+". Nothing was saved."+(window.__dbg?" [debug: sent "+window.__dbg.sent+" messages; AI returned "+JSON.stringify(window.__dbg.raw).slice(0,700)+"]":""));
   const unsure=items.filter(i=>i.kind==="unsure").length,n=items.length-unsure;
   v.append(el("h3",{style:"font-size:25px;margin-bottom:6px",textContent:"I found "+n+(n===1?" thing":" things")+" for "+pj.name+(unsure?", and I’m not sure about "+unsure:"")}),el("p",{className:"note",style:"margin:0 0 14px",textContent:dropped?"Left out "+dropped+" item"+(dropped===1?"":"s")+" that belong to other projects.":"Everything here belongs to "+pj.name+"."}));
   const same=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
@@ -1226,10 +1236,10 @@ function review(items,clean,live,upto,note){
       const a=dn.length?await sb.from("donors").insert(dn.map(d=>({name:d.name,amt:d.amt,paid_by:d.paidBy||null,project:d.project}))):{};
       const b=ss.length?await sb.from("sessions").insert(ss.map(s=>({type:s.type,date:s.date,kids:s.kids,by_name:s.by}))):{};
       if(a.error||b.error){btn.disabled=false;return toast("Couldn’t save: "+(a.error||b.error).message)}
-      if(upto)S.lastRead=upto;
+      if(upto)setMark(uploadProject,upto);
       const keep={lastRead:S.lastRead,stage:S.stage,stamps:S.stamps,updated:S.updated,targets:S.targets,imports:S.imports};
       await load();Object.assign(S,keep);
-    }else{if(uploadProject==="computer")S.donors.push(...dn);else if(dn.length){S.gifts=S.gifts||{};S.gifts[uploadProject]=[...(S.gifts[uploadProject]||[]),...dn]}S.sessions.push(...ss);if(upto)S.lastRead=upto}
+    }else{if(uploadProject==="computer")S.donors.push(...dn);else if(dn.length){S.gifts=S.gifts||{};S.gifts[uploadProject]=[...(S.gifts[uploadProject]||[]),...dn]}S.sessions.push(...ss);if(upto)setMark(uploadProject,upto)}
     (S.imports=S.imports||[]).unshift({at:new Date().toISOString(),donations:dn.length,classes:ss.length,skipped:items.length-dn.length-ss.length});S.imports=S.imports.slice(0,20);
     tab="p-"+uploadProject;refresh();toast("Saved to "+pj.name+".");
   };
@@ -1588,7 +1598,9 @@ $("#egg").onclick=()=>{
   if(taps>=5){taps=0;$("#egg").style.transform="";openTeam();toast("You found the team view")}
 };
 function openTeam(){if(sb&&!team){signIn();return}showTeam(true)}
-$("#teamlink").onclick=e=>{e.preventDefault();openTeam()};$("#teamfoot").onclick=openTeam;
+/* easter egg: three taps on "Mudra" in the footer */
+let ftaps=0,ft;
+$("#mudratap").onclick=()=>{clearTimeout(ft);ft=setTimeout(()=>ftaps=0,1500);if(++ftaps>=3){ftaps=0;openTeam();toast("You found the team view")}};
 $("#exit").onclick=()=>showTeam(false);
 if(sb)$("#reset").hidden=true;
 $("#reset").onclick=()=>{S=fresh();tab="overview";refresh();toast("Demo reset")};

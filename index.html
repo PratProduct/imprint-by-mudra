@@ -1605,7 +1605,7 @@ function openTeam(){if(sb&&!team){signIn();return}showTeam(true)}
 /* easter egg: three taps on "Mudra" in the footer */
 let ftaps=0,ft;
 $("#mudratap").onclick=()=>{clearTimeout(ft);ft=setTimeout(()=>ftaps=0,1500);if(++ftaps>=3){ftaps=0;openTeam();toast("You found the team view")}};
-$("#exit").onclick=()=>showTeam(false);
+$("#exit").onclick=()=>{showTeam(false);if(location.hash)history.replaceState(null,"",location.pathname+location.search)};
 if(sb)$("#reset").hidden=true;
 $("#reset").onclick=()=>{S=fresh();tab="overview";refresh();toast("Demo reset")};
 (async()=>{
